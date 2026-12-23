@@ -1,0 +1,93 @@
+/* ============================================================
+ * MCU Atlas 2.0 — 阶段 2 单页试点附加样式
+ * ------------------------------------------------------------
+ * 依赖：tokens-2.0.css → base-2.0.css → 本文件
+ * 纪律：仅定义 p2- 前缀类；不覆盖旧版 nav / foot / v3f / mp 组件；
+ *       不包裹既有 main；不修改任何现有 CSS 文件。
+ * 本轮只在 h5/community.html 引用。
+ * ============================================================ */
+
+/* ── 顶部“更多平台”入口按钮 ───────────────────────────── */
+.p2-more-btn {
+  color: var(--p2-on-cinema);
+  background: var(--p2-cinema-2);
+  border-color: var(--p2-cinema-line);
+  font-size: var(--p2-t-small);
+  padding-inline: var(--p2-s3);
+  white-space: nowrap;
+}
+.p2-more-btn:hover {
+  color: var(--p2-on-cinema);
+  background: var(--p2-cinema-3);
+  border-color: var(--p2-on-cinema-2);
+}
+
+/* ── 顶部入口面板（追加在 .nav 内，不替换原 DOM）──────── */
+.p2-more-panel {
+  position: absolute;
+  top: 56px;
+  right: 20px;
+  z-index: 110;
+  width: min(320px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: var(--p2-s4);
+  background: var(--p2-surface);
+  color: var(--p2-text);
+  border: 1px solid var(--p2-border);
+  border-radius: var(--p2-r-md);
+  box-shadow: var(--p2-sh-2);
+}
+.p2-more-panel[hidden] { display: none; }
+.p2-more-card { padding: var(--p2-s3); }
+.p2-more-title {
+  margin: 0 0 var(--p2-s2);
+  font-size: var(--p2-t-h3);
+  font-weight: 700;
+}
+.p2-more-empty {
+  font-size: var(--p2-t-small);
+  color: var(--p2-text-2);
+  line-height: 1.6;
+}
+.p2-more-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--p2-s3);
+}
+.p2-more-close {
+  font-size: var(--p2-t-small);
+  color: var(--p2-text-2);
+  border-color: var(--p2-border-strong);
+}
+
+/* ── 页脚平台矩阵（追加在 #app-foot .foot .wrap 内）────── */
+.p2-foot-matrix {
+  margin-top: var(--p2-s5);
+}
+.p2-foot-matrix-title {
+  margin-bottom: var(--p2-s2);
+  font-size: var(--p2-t-small);
+  font-weight: 700;
+  color: var(--p2-on-cinema-2);
+}
+.p2-foot-matrix-card {
+  padding: var(--p2-s3);
+  background: var(--p2-surface-2);
+  color: var(--p2-text);
+}
+.p2-foot-empty {
+  font-size: var(--p2-t-caption);
+  color: var(--p2-text-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .p2-more-panel {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+  .p2-more-btn { padding-inline: var(--p2-s2); }
+}

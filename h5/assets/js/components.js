@@ -144,12 +144,9 @@
       if (!u) return '';
       opts = opts || {};
       var featured = !!opts.featured;
-      /* pendingReview：档期尚未经官方来源核实，不对外表述为「已定档」。 */
-      var statusBadge = u.pendingReview
-        ? '<span class="v2-badge v2-badge--tba">档期待核实</span>'
-        : ((u.status === 'dated')
-            ? '<span class="v2-badge v2-badge--soon">已定档</span>'
-            : '<span class="v2-badge v2-badge--tba">档期待定</span>');
+      var statusBadge = (u.status === 'dated')
+        ? '<span class="v2-badge v2-badge--soon">已定档</span>'
+        : '<span class="v2-badge v2-badge--tba">档期待定</span>';
 
       /* V2.1 推荐关注：复用进度里的 want_to_watch（想看=关注），本地存储 */
       var wanted = MCU.progress.isWanted(u.id);
@@ -202,7 +199,7 @@
 
     /* ==========================================================
      * ProgressCard —— 我的 MCU
-     * 展示：观看进度 / 完成比例 / 已观看数量 / 生成档案入口
+     * 展示：观看进度 / 完成比例 / 已看数量 / 生成档案入口
      * ========================================================== */
     progressCard: function () {
       var seen = MCU.progress.count();
@@ -236,7 +233,7 @@
       return '<div class="v2-prog">'
         + '<div class="v2-prog-hd">'
         +   '<div>'
-        +     '<div class="v2-prog-label">已观看</div>'
+        +     '<div class="v2-prog-label">已看</div>'
         +     '<div class="v2-prog-count"><em>' + seen + '</em> <span>/ ' + total + ' 部</span></div>'
         +     '<div class="v2-prog-note">'
         +       (seen ? '已完成全部内容的 ' + pct + '%' : '还没有记录，去作品页标记为已看即可开始计数')
@@ -254,7 +251,7 @@
         + '<div class="v2-prog-bar"><div class="v2-prog-fill" style="width:' + pct + '%"></div></div>'
         + '<div class="v2-prog-phases">' + dots + '</div>'
         + '<button class="v2-btn-archive" type="button" data-mp-title="生成我的 MCU 档案"'
-        +   ' data-mp-desc="已看记录、观影路线与收藏，一起存进小程序，换设备也能接着看。">'
+        +   ' data-mp-desc="微信 / 抖音小程序为独立入口，进度与网页版互不互通。">'
         +   '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'
         +   '生成我的 MCU 档案'
         + '</button>'
@@ -295,7 +292,7 @@
     },
 
     /* ==========================================================
-     * V2.1 已观看电影列表（我的MCU）
+     * V2.1 已看电影列表（我的MCU）
      * 数据：MCU.progress.seenIds() → MCU.data.get(id) → 内容对象
      * 展示：最近的 8 部（按上映时间倒序），超出提示去作品库查看
      * ========================================================== */
@@ -321,7 +318,7 @@
       }).join('');
 
       return '<div class="v2-seen">'
-        + '<div class="v2-seen-hd">已观看 · <b>' + items.length + '</b> 部</div>'
+        + '<div class="v2-seen-hd">已看 · <b>' + items.length + '</b> 部</div>'
         + '<div class="v2-seen-grid">' + chips + '</div>'
         + (items.length > cap
               ? '<div class="v2-seen-more">还有 ' + (items.length - cap) + ' 部，去作品库查看</div>'

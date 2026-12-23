@@ -317,6 +317,7 @@ body{display:flex;flex-direction:column}
   .pc-focus-card{width:calc(100% - 20px);max-width:280px}
 }
 </style>
+<link rel="stylesheet" href="assets/css/footer-09r4.css">
 </head>
 <body>
 <div id="app-nav"></div>
@@ -372,7 +373,7 @@ body{display:flex;flex-direction:column}
       <div class="pc-legend-item"><span class="pc-legend-dot core"></span>核心主线</div>
       <div class="pc-legend-item"><span class="pc-legend-dot recommended"></span>推荐观看</div>
       <div class="pc-legend-item"><span class="pc-legend-dot optional"></span>可选观看</div>
-      <div class="pc-legend-item"><span class="pc-legend-dot upcoming"></span>即将上映</div>
+      <div class="pc-legend-item"><span class="pc-legend-dot upcoming"></span>未上映</div>
     </div>
   </div>
 
@@ -452,7 +453,7 @@ body{display:flex;flex-direction:column}
   function visual(id){return MCU.data.visual?MCU.data.visual(id):{poster:null,backdrop:null};}
   function phaseColor(p){return MCU.data.phaseColor?MCU.data.phaseColor(p):'var(--gold)';}
   function phaseName(p){return {1:'第一阶段',2:'第二阶段',3:'第三阶段',4:'第四阶段',5:'第五阶段',6:'第六阶段'}[p]||'';}
-  function statusOf(m){return m.date?'已上映':'即将上映';}
+  function statusOf(m){return m.date?'已上映':'未上映';}
   function getMovie(id){return MCU.data.get(id);}
   var ns='http://www.w3.org/2000/svg';
   function el(tag,attrs){
@@ -515,8 +516,8 @@ body{display:flex;flex-direction:column}
     {id:'thunderbolts',cls:'support-below',left:3850},
     {id:'fantastic-four',cls:'mainline',left:3980},
     {id:'brand-new-day',cls:'mainline',left:4100},
-    {id:'avengers-5',cls:'mainline upcoming',left:3980,top:480,title:'复仇者联盟：末日',year:'2026',upcoming:true},
-    {id:'avengers-6',cls:'mainline upcoming',left:4100,top:480,title:'复仇者联盟：秘密战争',year:'2027',upcoming:true}
+    {id:'avengers-5',cls:'mainline',left:3980,top:480},
+    {id:'avengers-6',cls:'mainline upcoming',left:4100,top:480,title:'秘密战争',year:'2027',upcoming:true}
   ];
 
   var PANO_CONN = [
@@ -1679,4 +1680,5 @@ body{display:flex;flex-direction:column}
 
 })();
 </script>
+<script src="assets/js/footer-09r4.js"></script>
 </body></html>

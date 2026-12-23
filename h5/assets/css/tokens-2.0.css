@@ -1,0 +1,116 @@
+/* ============================================================
+ * MCU Atlas 2.0 — 设计令牌（阶段 1 · 独立增量文件）
+ * ------------------------------------------------------------
+ * 来源：design/MCU Atlas 2.0/01-设计系统与全局组件（第一批冻结令牌）
+ * 原则：
+ *   1. 全部变量使用 --p2- 前缀，绝不覆盖现有 style.css 的 :root 变量。
+ *   2. 本文件尚未挂载到任何业务页面；由后续阶段受控引入。
+ *   3. 普通信息页使用暖纸浅色体系；沉浸区域通过 .p2-immersive
+ *      在同一体系内切换到深色表面，不是另一套配色，也不是旧版蓝红多强调色。
+ *   4. 阶段 1 只建令牌，不改业务逻辑、不改页面结构、不发布线上。
+ * ============================================================ */
+
+:root {
+  /* ── 颜色 · 浅色 / 内容层 ─────────────────────────────── */
+  --p2-paper:        #F7F5F2;   /* 页面底色（暖纸） */
+  --p2-paper-2:      #EFEBE5;   /* 次级底色 */
+  --p2-surface:      #FFFFFF;   /* 卡片 / 表面 */
+  --p2-surface-2:    #FBF9F6;   /* 表面轻层级 */
+  --p2-ink:          #141110;   /* 主文字（近黑） */
+  --p2-ink-2:        #6B635C;   /* 次文字（暖灰，任务书指定） */
+  --p2-ink-3:        #847B72;   /* 辅助文字（第一批原始令牌，保留兼容） */
+  --p2-line:         #E2DBD2;   /* 分割线 */
+  --p2-line-2:       #D3C9BE;   /* 强分割线 */
+  --p2-mute:         #8C8478;   /* 弱化信息 */
+
+  /* ── 颜色 · 强调 / 语义 ───────────────────────────────── */
+  --p2-red:          #B3231F;   /* MCU 强调红：进行中与关键强调 */
+  --p2-red-soft:     #F3E4E2;   /* 红色浅底 */
+  --p2-success:      #3D6B4F;   /* 成功 / 已看 */
+  --p2-warning:      #8A6320;   /* 警示 / 待核实 */
+
+  /* ── 颜色 · 深色沉浸层（同一体系）──────────────────────── */
+  --p2-cinema:       #0B0A09;   /* 沉浸底 */
+  --p2-cinema-2:     #151210;   /* 沉浸面 */
+  --p2-cinema-3:     #211C18;   /* 沉浸层 */
+  --p2-cinema-line:  #332C26;   /* 沉浸分割线 */
+  --p2-on-cinema:    #F4EFE9;   /* 深底主文字 */
+  --p2-on-cinema-2:  #9C9186;   /* 深底辅助文字 */
+
+  /* ── 语义别名（默认浅色；沉浸区在 .p2-immersive 内重映射）── */
+  --p2-bg:           var(--p2-paper);
+  --p2-bg-2:         var(--p2-paper-2);
+  --p2-text:         var(--p2-ink);
+  --p2-text-2:       var(--p2-ink-2);
+  --p2-text-3:       var(--p2-ink-3);
+  --p2-border:       var(--p2-line);
+  --p2-border-strong:var(--p2-line-2);
+  --p2-accent:       var(--p2-red);
+  --p2-accent-soft:  var(--p2-red-soft);
+
+  /* ── 字体 ─────────────────────────────────────────────── */
+  --p2-font:         -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --p2-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+  --p2-font-serif:   "Songti SC", "Source Han Serif SC", serif;
+  --p2-t-display:    64px;
+  --p2-t-h1:         48px;
+  --p2-t-h2:         32px;
+  --p2-t-h3:         22px;
+  --p2-t-body:       17px;
+  --p2-t-small:      15px;
+  --p2-t-caption:    13px;
+  --p2-t-micro:      12px;   /* 08 整改批准：角标 / 计数器 / eyebrow 微字号 */
+
+  /* ── 间距（8pt 基准，10 档）───────────────────────────── */
+  --p2-s1:  4px;
+  --p2-s2:  8px;
+  --p2-s3:  12px;
+  --p2-s4:  16px;
+  --p2-s5:  24px;
+  --p2-s6:  32px;
+  --p2-s7:  48px;
+  --p2-s8:  64px;
+  --p2-s9:  96px;
+  --p2-s10: 128px;
+
+  /* ── 圆角 ─────────────────────────────────────────────── */
+  --p2-r-xs:   6px;
+  --p2-r-sm:   10px;
+  --p2-r-md:   14px;
+  --p2-r-lg:   20px;
+  --p2-r-xl:   28px;
+  --p2-r-pill: 999px;
+
+  /* ── 阴影 ─────────────────────────────────────────────── */
+  --p2-sh-1: 0 1px 2px rgba(20, 17, 16, .06);
+  --p2-sh-2: 0 6px 18px rgba(20, 17, 16, .10);
+  --p2-sh-3: 0 16px 42px rgba(20, 17, 16, .16);
+  --p2-sh-dark: 0 8px 24px rgba(0, 0, 0, .45);
+
+  /* ── 交互状态 ─────────────────────────────────────────── */
+  --p2-dur-1:        160ms;
+  --p2-dur-2:        240ms;
+  --p2-dur-3:        420ms;
+  --p2-ease:         cubic-bezier(.22, 1, .36, 1);
+  --p2-focus:        2px;
+  --p2-focus-color:  var(--p2-red);
+  --p2-press-scale:  .98;
+  --p2-disabled:     .4;
+  --p2-tap-min:      44px;
+}
+
+/* ── 深色沉浸区：同一令牌体系内的表面重映射 ────────────────
+   仅作用于带 .p2-immersive 的容器及其后代，不影响其他页面。 */
+.p2-immersive {
+  --p2-bg:            var(--p2-cinema);
+  --p2-bg-2:          var(--p2-cinema-2);
+  --p2-surface:       var(--p2-cinema-2);
+  --p2-surface-2:     var(--p2-cinema-3);
+  --p2-text:          var(--p2-on-cinema);
+  --p2-text-2:        var(--p2-on-cinema-2);
+  --p2-text-3:        var(--p2-on-cinema-2);
+  --p2-border:        var(--p2-cinema-line);
+  --p2-border-strong: var(--p2-cinema-line);
+  color:              var(--p2-text);
+  background:         var(--p2-bg);
+}

@@ -10,8 +10,8 @@
 <title>漫威电影观看顺序 - 新手入坑 / 上映顺序 / MCU 时间线 / 精简主线</title>
 <meta name="description" content="漫威电影按什么顺序看？提供新手入坑、上映顺序、MCU 故事时间线、精简主线四种基础路线，以及蜘蛛侠、复仇者联盟、多元宇宙等专题路线，每条都说明为什么这样排。">
 <meta name="keywords" content="漫威电影观看顺序,漫威电影时间线,漫威电影上映顺序,蜘蛛侠电影观看顺序,复仇者联盟观看顺序,漫威精简主线">
-<link rel="canonical" data-static="1" href="https://www.mcuatlas.xyz/routes.html">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/footer-09r4.css">
 </head>
 <body>
 
@@ -147,18 +147,18 @@
         + '<h3>即将上映</h3>'
         + window.MCU_UPCOMING.map(function (u) {
             return '<div style="margin-top:10px;font-size:14px">'
-              + '<b style="font-weight:550">' + MCU.ui.esc(u.title || u.cn || '') + '</b>'
+              + '<b style="font-weight:550">' + MCU.ui.esc(u.cn) + '</b>'
               + '<span class="dim2"> · ' + u.date + '</span>'
               + '<div class="dim2">' + MCU.ui.esc(u.note) + '</div></div>';
           }).join('')
         + '</div>';
     }
 
-    html += MCU.ui.mpEntry({ variant: 'module', title: '保存这条观影路线', desc: '在小程序中记录进度，之后可以继续观看', btnTxt: '在小程序中保存路线', payload: { type: 'route', id: r.id } });
+    html += MCU.ui.mpEntry({ variant: 'module', title: '保存这条观影路线', desc: '保存在本机浏览器，下次打开接着看', btnTxt: '保存到本机', payload: { type: 'route', id: r.id } });
 
     html += '<button class="complain-inline" type="button" data-fb>'
       + '<svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      + '发现信息有误？我要吐槽</button>';
+      + '发现信息有误？反馈问题</button>';
 
     bodyEl.innerHTML = html;
 
@@ -191,5 +191,6 @@
   renderBody();
 })();
 </script>
+<script src="assets/js/footer-09r4.js"></script>
 </body>
 </html>

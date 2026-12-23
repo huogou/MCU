@@ -1,0 +1,710 @@
+/* ============================================================
+ * MCU Atlas 2.0 · 09R3 品牌视觉整改（首页视觉层）
+ * ------------------------------------------------------------
+ * 依据：design/MCU Atlas 2.0/09R3品牌视觉整改/
+ *      09R3-品牌视觉整改方案.md（V1.1）
+ *      09R3-设计实施映射表.md（V1.1）
+ * 原则：只加不改 —— 仅新增 r3-* 类与对既有 .p2-home-* / .r9-* 的局部覆盖；
+ *      不改写 home-2.0.css、home-09.css 的既有规则定义（本文件后加载即可覆盖）。
+ * 素材边界：只消费 A 类原创素材
+ *      assets/brand/*.webp（09 轮）
+ *      assets/original-phases/phase-<N>-original.webp（09R3 新增）
+ *      assets/original-topic/topic-banner-09r3.webp（09R3 新增）
+ *      不引用 posters / stills / avatars / phases / entries（B 类授权待确认）。
+ * 回滚：移除 index.html 中本文件的 <link> 即回到 09R2 视觉状态。
+ * ============================================================ */
+
+:root {
+  --r3-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --r3-gold: #E8B49A;          /* 能量金：kicker / 能量线 / 专题标签 / 状态 */
+  --r3-red: #C4291F;           /* 能量线起点红 */
+  --r3-cover-r: 12px;
+}
+
+/* ============================================================
+ * 01 HERO · 电影氛围（星轨 / 星光 / 能量线 / 字距标）
+ * ============================================================ */
+
+/* 背景图容器：横版默认，≤720 由 <picture> 的 source 切竖版 */
+.p2-home-hero .r9-hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+/* 亮度/位置沿用 home-09.css 的 09R2 定稿值，本文件不覆盖，避免视觉回退 */
+.p2-home-hero .r9-hero-bg { will-change: auto; }
+
+/* 星光粒子层（纯 CSS 渐变，零请求） */
+.r3-hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(244, 239, 233, .80), transparent 60%),
+    radial-gradient(1px 1px at 31% 64%, rgba(244, 239, 233, .55), transparent 60%),
+    radial-gradient(1.6px 1.6px at 54% 22%, rgba(255, 226, 196, .70), transparent 60%),
+    radial-gradient(1px 1px at 68% 76%, rgba(244, 239, 233, .50), transparent 60%),
+    radial-gradient(1.3px 1.3px at 83% 38%, rgba(255, 205, 170, .65), transparent 60%),
+    radial-gradient(1px 1px at 92% 68%, rgba(244, 239, 233, .45), transparent 60%),
+    radial-gradient(1.1px 1.1px at 24% 34%, rgba(244, 239, 233, .50), transparent 60%),
+    radial-gradient(1px 1px at 44% 84%, rgba(244, 239, 233, .40), transparent 60%);
+}
+
+/* 星轨环（内联 SVG 由 HTML 提供） */
+.r3-hero-orbit {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(560px, 42vw);
+  height: min(560px, 42vw);
+  z-index: 1;
+  pointer-events: none;
+  opacity: .85;
+}
+.r3-hero-orbit svg { width: 100%; height: 100%; display: block; }
+
+.p2-home-hero .p2-home-wrap { position: relative; z-index: 2; }
+
+/* 字距标（MARVEL CINEMATIC UNIVERSE）：与中文 eyebrow 区分——去前缀线，只靠金色字距 */
+.r3-hero-kicker {
+  display: block;
+  margin: 0 0 12px;
+  font-family: var(--r3-mono);
+  font-size: 11.5px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--r3-gold);
+}
+.r3-hero-kicker::before { content: none; }
+
+/* 红金能量线 */
+.r3-hero-line {
+  width: 74px; height: 3px;
+  margin: 22px 0 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--r3-red) 0%, var(--r3-gold) 78%, rgba(232, 180, 154, 0) 100%);
+}
+
+/* ============================================================
+ * 01 HERO · 下一部缩略图（原创阶段图，替代空档案块）
+ * ============================================================ */
+.r9-nposter.r3-nthumb {
+  position: relative;
+  overflow: hidden;
+  background: #131110;
+}
+.r3-nthumb-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.r3-nthumb-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 8, 7, .16) 0%, rgba(9, 8, 7, .12) 44%, rgba(9, 8, 7, .78) 100%);
+}
+.r3-nthumb-no {
+  position: absolute;
+  left: 7px; top: 6px;
+  font-family: var(--r3-mono);
+  font-size: 9px; letter-spacing: .12em;
+  color: rgba(244, 239, 233, .78);
+}
+.r3-nthumb-t {
+  position: absolute;
+  left: 6px; right: 6px; bottom: 6px;
+  font-family: var(--p2-font-serif);
+  font-size: 12.5px; font-weight: 700; line-height: 1.18;
+  color: #F4EFE9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+ * 02 继续观看 · 缩略图（原创阶段图）
+ * ============================================================ */
+.p2-home-cover.r3-thumb {
+  position: relative;
+  overflow: hidden;
+  background: #131110;
+}
+.r3-thumb-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.r3-thumb-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 8, 7, .12) 0%, rgba(9, 8, 7, .10) 46%, rgba(9, 8, 7, .76) 100%);
+}
+.r3-thumb-ph {
+  position: absolute;
+  left: 6px; top: 5px;
+  font-family: var(--r3-mono);
+  font-size: 8.5px; letter-spacing: .14em;
+  color: rgba(244, 239, 233, .8);
+  z-index: 2;
+}
+.r3-thumb-t {
+  position: absolute;
+  left: 6px; right: 6px; bottom: 5px;
+  z-index: 2;
+  font-family: var(--p2-font-serif);
+  font-size: 11px; font-weight: 700; line-height: 1.16;
+  color: #F4EFE9;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .82);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+ * 06 作品库 · 原创海报式封面
+ * ============================================================ */
+/* 关掉 09 的档案纹理层与旧大编号 */
+.r9-poster.r3-cover::before,
+.r9-poster.r3-cover::after { display: none; }
+.r9-poster.r3-cover { background: #0B0A09; }
+
+.r3-cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s var(--p2-ease);
+}
+/* 同阶段共享底图时，用四种取景位置错开（差异拉大到画面四角），避免整屏完全重复 */
+.p2-home-work:nth-child(4n+1) .r3-cover-bg { object-position: 26% 16%; }
+.p2-home-work:nth-child(4n+2) .r3-cover-bg { object-position: 76% 24%; }
+.p2-home-work:nth-child(4n+3) .r3-cover-bg { object-position: 32% 80%; }
+.p2-home-work:nth-child(4n+4) .r3-cover-bg { object-position: 72% 72%; }
+.p2-home-work:hover .r3-cover-bg { transform: scale(1.05); }
+
+.r3-cover-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(9, 8, 7, .18) 0%, rgba(9, 8, 7, .04) 38%, rgba(9, 8, 7, .55) 72%, rgba(9, 8, 7, .94) 100%);
+}
+
+.r3-cover-ph {
+  position: absolute;
+  left: 10px; top: 10px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 239, 233, .22);
+  background: rgba(11, 10, 9, .46);
+  font-family: var(--r3-mono);
+  font-size: 10px; letter-spacing: .14em;
+  color: rgba(244, 239, 233, .92);
+  backdrop-filter: blur(3px);
+}
+
+.r3-cover-titlewrap {
+  position: absolute;
+  left: 0; right: 0; top: 40px; bottom: 54px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 0 8px;
+}
+.r3-cover-tcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.r3-cover-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--p2-font-serif);
+  font-weight: 700;
+  color: #F4EFE9;
+  letter-spacing: .13em;
+  line-height: 1.06;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .7);
+}
+.r3-cover-title.t3 { font-size: 40px; }
+.r3-cover-title.t4 { font-size: 32px; }
+.r3-cover-title.t5 { font-size: 26px; }
+.r3-cover-title.t6 { font-size: 21px; }
+.r3-cover-title.is-sub {
+  font-size: .6em;
+  color: rgba(244, 239, 233, .82);
+  letter-spacing: .16em;
+}
+.r3-cover-en {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  margin-top: 12px;
+  padding-top: 4px;
+  font-family: var(--r3-mono);
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  color: rgba(244, 239, 233, .58);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.r3-cover-foot {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--r3-mono);
+  font-size: 10.5px; letter-spacing: .06em;
+  color: rgba(244, 239, 233, .86);
+}
+.r3-cover-foot em { font-style: normal; color: rgba(244, 239, 233, .62); }
+.r3-cover-foot b { font-weight: 700; color: #F4EFE9; font-variant-numeric: tabular-nums; }
+
+/* 已看徽章沿用 .r9-seen，微调位置到右上角 */
+.r9-poster.r3-cover .r9-seen { top: 10px; right: 10px; left: auto; }
+
+/* 卡片信息区：上映序只作辅助文字，跟随既有 .p2-home-work-tx span 样式 */
+.r3-cover-ro { color: rgba(244, 239, 233, .56); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+ * 05 时间线 · 阶段图带（原创氛围图打底）
+ * ============================================================ */
+.r9-tlcell img.r3-tl-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .82;
+  display: block;
+}
+.r9-tlcell.r3-has-img::after {
+  background: linear-gradient(180deg, rgba(9, 8, 7, .26) 0%, rgba(9, 8, 7, .62) 100%);
+}
+.p2-tl-node[aria-pressed="true"] .r9-tlcell.r3-has-img::after {
+  background: linear-gradient(180deg, rgba(9, 8, 7, .04) 0%, rgba(9, 8, 7, .40) 100%);
+}
+.r9-tlcell .r9-tl-no,
+.r9-tlcell .r9-tl-cnt { text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+
+/* ============================================================
+ * 04 复联 5 专题 · 独立电影专题视觉
+ * ============================================================ */
+/* 外层归零内边距：让横幅真正铺满，内边距统一由 .r3-topic-in 承担 */
+.p2-home-topic.r3-topic {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--p2-r-lg);
+  border: 1px solid rgba(244, 239, 233, .14);
+  min-height: 320px;
+  display: block;
+}
+/* 同时挂 r9-topic-bg/-veil：让 09 的「内容层提层」规则把图与遮罩排除在外 */
+.r3-topic-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  opacity: 1;
+  display: block;
+}
+.r3-topic-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9, 8, 7, .90) 0%, rgba(9, 8, 7, .64) 44%, rgba(9, 8, 7, .16) 76%, rgba(9, 8, 7, .44) 100%),
+    linear-gradient(180deg, rgba(9, 8, 7, .28) 0%, transparent 34%, rgba(9, 8, 7, .52) 100%);
+}
+.r3-topic-in {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--p2-s6);
+  align-items: center;
+  padding: var(--p2-s7) var(--p2-s6);
+}
+.r3-topic-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--p2-r-pill);
+  border: 1px solid rgba(232, 180, 154, .42);
+  background: rgba(11, 10, 9, .4);
+  font-family: var(--r3-mono);
+  font-size: 11px; letter-spacing: .1em;
+  color: var(--r3-gold);
+}
+.r3-topic-tag i {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--r3-gold);
+  display: inline-block;
+}
+.r3-topic-h2 {
+  margin: var(--p2-s3) 0 0;
+  font-family: var(--p2-font-display);
+  font-size: var(--p2-t-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #F4EFE9;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .5);
+  overflow-wrap: anywhere;
+}
+.r3-topic-notes { margin-top: var(--p2-s3); display: grid; gap: 6px; }
+.r3-topic-notes p {
+  margin: 0;
+  font-size: var(--p2-t-small);
+  line-height: 1.65;
+  color: rgba(244, 239, 233, .74);
+  max-width: 46em;
+}
+.r3-topic-notes p.is-lead { color: rgba(244, 239, 233, .94); font-weight: 600; }
+.r3-topic-acts { margin-top: var(--p2-s5); display: flex; gap: var(--p2-s3); flex-wrap: wrap; }
+
+.r3-topic-date {
+  min-width: 210px;
+  padding: 18px 20px;
+  border-radius: var(--p2-r-md);
+  border: 1px solid rgba(244, 239, 233, .16);
+  background: rgba(11, 10, 9, .46);
+  backdrop-filter: blur(4px);
+  text-align: right;
+}
+.r3-topic-date b {
+  display: block;
+  font-family: var(--p2-font-display);
+  font-size: 46px; font-weight: 700; line-height: 1;
+  letter-spacing: -.02em;
+  color: #F4EFE9;
+  font-variant-numeric: tabular-nums;
+}
+.r3-topic-date .r3-td-y {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--p2-t-caption);
+  color: rgba(244, 239, 233, .68);
+}
+.r3-topic-date .r3-td-phase {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 9px;
+  border-radius: var(--p2-r-pill);
+  border: 1px solid rgba(232, 180, 154, .34);
+  font-family: var(--r3-mono);
+  font-size: 10.5px; letter-spacing: .06em;
+  color: var(--r3-gold);
+}
+.r3-topic-date .r3-td-cn {
+  margin-top: 12px;
+  font-size: var(--p2-t-small);
+  font-weight: 600;
+  color: #F4EFE9;
+}
+.r3-topic-date .r3-td-en {
+  margin-top: 3px;
+  font-family: var(--r3-mono);
+  font-size: 10.5px; letter-spacing: .08em;
+  color: rgba(244, 239, 233, .56);
+  overflow-wrap: anywhere;
+}
+.r3-topic-date .r3-td-left {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(232, 180, 154, .28);
+  font-size: 12.5px;
+  color: var(--r3-gold);
+}
+
+/* ============================================================
+ * 07 英雄图鉴 · 24 枚原创几何徽记
+ * ============================================================ */
+.r9-ava.r3-ava {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(244, 239, 233, .06) 0%, transparent 55%),
+    linear-gradient(160deg, #241E19 0%, #16120F 58%, #100D0B 100%);
+  overflow: hidden;
+}
+.r3-ava-camp {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .9;
+  background:
+    radial-gradient(120% 90% at 50% -10%, var(--r3-camp, #4A443C) 0%, transparent 62%),
+    linear-gradient(160deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .38));
+}
+.r3-emblem {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: #F4EFE9;
+  pointer-events: none;
+}
+.r3-emblem svg {
+  width: 62%; height: 62%;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .45));
+}
+/* monogram 在 64px 徽记内与图形重叠、可读性差 —— 徽记已承担识别主视觉，
+   卡内与面板内都隐去 monogram（DOM 保留，仅不可见），阵营代号移到右下角 */
+.r9-ava .r9-avamono.r3-mono-tag {
+  display: none;
+}
+.r3-camp-code {
+  position: absolute;
+  right: 6px; bottom: 5px;
+  z-index: 2;
+  font-family: var(--r3-mono);
+  font-size: 8.5px; letter-spacing: .06em;
+  color: rgba(244, 239, 233, .62);
+}
+/* 展开面板：徽记为主 */
+.r9-ava-lg .r3-emblem svg { width: 72%; height: 72%; }
+.r9-ava-lg .r9-avamono.r3-mono-tag { display: none; }
+
+/* ============================================================
+ * 响应式
+ * ============================================================ */
+
+/* ≥1201：4 列作品库，片名字号基准 */
+@media (min-width: 1201px) {
+  .p2-home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ≤1100：Hero 竖排、星轨收敛
+   —— 同时修 09R2 遗留：≤1100 的 .p2-home-hero-in 把左右 padding 归零，
+      导致 Hero 文案贴边被裁；这里补回与 .p2-home-wrap 一致的左右安全边距。 */
+@media (max-width: 1100px) {
+  .p2-home-hero .p2-home-hero-in {
+    padding-left: var(--p2-s6);
+    padding-right: var(--p2-s6);
+  }
+  .r3-hero-orbit { width: min(420px, 40vw); height: min(420px, 40vw); right: 0; opacity: .7; }
+  .p2-home-hero .r9-hero-bg { object-position: 60% 44%; }
+}
+
+/* ≤900：Hero 单列；星轨移到右下角装饰 */
+@media (max-width: 900px) {
+  .r3-hero-orbit {
+    right: -8%; top: auto; bottom: -12%;
+    transform: none;
+    width: 340px; height: 340px;
+    opacity: .5;
+  }
+  .r3-topic-in { grid-template-columns: minmax(0, 1fr); gap: var(--p2-s5); }
+  .r3-topic-date { text-align: left; min-width: 0; }
+  .r3-topic-date b { font-size: 40px; }
+}
+
+/* ≤768 */
+@media (max-width: 768px) {
+  .p2-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r3-cover-title.t3 { font-size: 30px; }
+  .r3-cover-title.t4 { font-size: 24px; }
+  .r3-cover-title.t5 { font-size: 20px; }
+  .r3-cover-title.t6 { font-size: 16px; }
+}
+
+/* ≤720：移动端 —— 竖版 Hero 图、封面字号收紧 */
+@media (max-width: 720px) {
+  .p2-home-hero .p2-home-hero-in {
+    padding-left: var(--p2-s4);
+    padding-right: var(--p2-s4);
+  }
+  .p2-home-hero .r9-hero-bg { object-position: 62% 46%; filter: brightness(1.16) saturate(1.02); }
+  .r3-hero-kicker { font-size: 10px; letter-spacing: .26em; margin-bottom: 10px; }
+  .r3-hero-kicker::before { width: 20px; }
+  .r3-hero-line { margin-top: 16px; width: 56px; }
+
+  .r3-cover-ph { left: 8px; top: 8px; font-size: 9px; padding: 2px 6px; letter-spacing: .1em; }
+  .r3-cover-titlewrap { top: 32px; bottom: 44px; gap: 7px; }
+  .r3-cover-title.t3 { font-size: 28px; }
+  .r3-cover-title.t4 { font-size: 22px; }
+  .r3-cover-title.t5 { font-size: 18px; }
+  .r3-cover-title.t6 { font-size: 15px; }
+  .r3-cover-en { display: none; }
+  .r3-cover-foot { left: 8px; right: 8px; bottom: 8px; font-size: 9.5px; }
+  .r9-poster.r3-cover .r9-seen { top: 8px; right: 8px; font-size: 10px; padding: 2px 7px; }
+
+  .r3-topic-in { padding: var(--p2-s6) var(--p2-s5); }
+  .r3-topic-h2 { font-size: var(--p2-t-h3); }
+  .r3-topic-date { padding: 14px 16px; }
+  .r3-topic-date b { font-size: 36px; }
+
+  .r3-emblem svg { width: 58%; height: 58%; }
+  .r3-camp-code { right: 5px; bottom: 4px; font-size: 8px; }
+}
+
+/* ≤414 */
+@media (max-width: 414px) {
+  .r3-cover-title.t3 { font-size: 26px; }
+  .r3-cover-title.t4 { font-size: 20px; }
+  .r3-cover-title.t5 { font-size: 17px; }
+  .r3-cover-title.t6 { font-size: 14px; }
+}
+
+/* ≤400 */
+@media (max-width: 400px) {
+  .r3-cover-title.t3 { font-size: 24px; }
+  .r3-cover-title.t4 { font-size: 19px; }
+  .r3-cover-title.t5 { font-size: 16px; }
+  .r3-cover-title.t6 { font-size: 13.5px; }
+  .r3-cover-titlewrap { top: 28px; bottom: 40px; }
+}
+
+/* ≤360 */
+@media (max-width: 360px) {
+  .r3-cover-title.t3 { font-size: 22px; }
+  .r3-cover-title.t4 { font-size: 17.5px; }
+  .r3-cover-title.t5 { font-size: 15px; }
+  .r3-cover-title.t6 { font-size: 12.5px; }
+  .r3-hero-kicker { letter-spacing: .2em; font-size: 9.5px; }
+}
+
+/* ── 动效偏好 / 打印兜底 ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .r3-cover-bg { transition: none; }
+  .p2-home-work:hover .r3-cover-bg { transform: none; }
+}
+
+/* ============================================================
+ * 09R4 真实作品视觉恢复层（追加，不改 09R3 既有规则）
+ * ------------------------------------------------------------
+ * 目标：作品库 / 继续观看 / 时间线 / 英雄图鉴使用真实作品视觉，
+ *       海报本身为主体，不被过度遮罩或装饰覆盖。
+ * 全部新增 r4-* 类或对 r3-* 的局部覆盖，不改业务逻辑与结构。
+ * ============================================================ */
+
+/* ── 06 作品库：真实海报为主体 ─────────────────────────── */
+/* 09R4：真实海报为 2:3（800×1200 / 500×750），容器改用同比例，
+   不再裁切海报上下缘的片名，完整保留海报本身构图。 */
+.r9-poster.r3-cover.r4-real { aspect-ratio: 2 / 3; }
+.r9-poster.r3-cover.r4-real .r3-cover-bg { object-fit: cover; object-position: 50% 50%; }
+.r9-poster.r3-cover.r4-real { background: #100D0B; }
+/* 减弱遮罩：只压底部信息区与顶部角标，海报主体保持可辨 */
+.r9-poster.r3-cover.r4-real .r3-cover-veil {
+  background:
+    linear-gradient(180deg, rgba(9, 8, 7, .30) 0%, rgba(9, 8, 7, 0) 16%),
+    linear-gradient(180deg, rgba(9, 8, 7, 0) 58%, rgba(9, 8, 7, .62) 84%, rgba(9, 8, 7, .90) 100%);
+}
+/* 底部信息条：真实海报下加一层薄底衬，保证字可读但不遮主体 */
+.r9-poster.r3-cover.r4-real .r3-cover-foot {
+  padding: 10px 10px 9px;
+  background: linear-gradient(180deg, rgba(9, 8, 7, 0), rgba(9, 8, 7, .82) 46%);
+  border-radius: 0 0 var(--r3-cover-r) var(--r3-cover-r);
+}
+.r9-poster.r3-cover.r4-real .r3-cover-ph {
+  background: rgba(11, 10, 9, .52);
+}
+
+/* ── 01 继续观看：真实海报缩略图 ───────────────────────── */
+.r9-nposter.r3-nthumb.r4-real .r3-nthumb-bg {
+  object-position: 50% 50%;
+}
+.r9-nposter.r3-nthumb.r4-real {
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 233, .10);
+}
+
+/* ── 05 时间线：阶段代表作真实海报拼贴 ─────────────────── */
+/* 阶段带内图片改为绝对定位叠放，避免两张图在流内互相挤掉 */
+.r9-tlcell.r4-has-real > img.r3-tl-img { position: absolute; inset: 0; }
+.r9-tlcell.r4-has-real .r3-tl-bgimg { opacity: .22; }
+/* 代表作胶片条：阶段内 3 部代表作海报横排，2:3 比例基本完整不裁切 */
+.r4-tl-strip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+}
+.r4-tl-strip > img.r3-tl-real {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto; height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  opacity: 1;
+  display: block;
+}
+.r9-tlcell.r4-has-real .r9-tl-cnt {
+  z-index: 3;
+  top: 6px; right: 6px; bottom: auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(11, 10, 9, .58);
+  color: rgba(244, 239, 233, .92);
+  backdrop-filter: blur(2px);
+}
+.r9-tlcell.r4-has-real::after {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(11, 10, 9, .22) 0%, rgba(11, 10, 9, .06) 34%, rgba(11, 10, 9, .70) 100%);
+}
+
+/* ── 07 英雄图鉴：恢复角色视觉 ─────────────────────────── */
+/* 真实角色形象图需要更大画幅才能辨识，容器放大到 88×88 */
+.r9-ava.r3-ava.r4-real {
+  width: 88px; height: 88px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 233, .14);
+}
+.r9-ava.r3-ava.r4-real .r4-ava-img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+}
+.r9-ava.r3-ava.r4-real .r3-emblem { opacity: 0; }
+.r9-ava.r3-ava.r4-real .r3-ava-camp { opacity: .35; }
+.r9-ava.r3-ava.r4-real .r9-avamono {
+  position: absolute;
+  z-index: 3;
+  right: 4px; bottom: 3px;
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(244, 239, 233, .78);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+.r9-ava.r3-ava.r4-real .r3-camp-code {
+  position: absolute;
+  z-index: 3;
+  left: 4px; top: 3px;
+  font-size: 9px;
+  color: rgba(244, 239, 233, .72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+@media (max-width: 900px) {
+  .r9-ava.r3-ava.r4-real { width: 72px; height: 72px; border-radius: 18px; }
+}

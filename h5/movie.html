@@ -11,6 +11,7 @@
 <meta name="description" content="一部漫威电影在 MCU 里承担什么作用？它在上映顺序和故事时间线里排第几？看完之后该看什么、之前该先看什么、和其他作品有什么关系？">
 <meta name="keywords" content="漫威电影解析,漫威电影在MCU里的意义,漫威电影观看顺序,漫威电影关系">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/footer-09r4.css">
 </head>
 <body>
 
@@ -54,30 +55,10 @@
     return;
   }
 
-  /* 未上映预置条目：保留可访问的详情页与关系引用，但不提供
-     「标记已看 / 下一部推荐 / 进度统计」等只适用于已上映内容的交互。 */
-  if (m.releaseStatus === 'upcoming') {
-    document.title = m.cn + '（未上映） - MCU 宇宙导航';
-    box.innerHTML = '<div class="card">'
-      + '<div class="hd"><h1>' + MCU.ui.esc(m.cn) + '</h1></div>'
-      + '<p class="lead">' + MCU.ui.esc(m.en || '') + ' · ' + MCU.ui.esc(m.date || '') + '（计划上映）</p>'
-      + '<p>' + MCU.ui.esc(m.role || '') + '</p>'
-      + (m.sf ? '<p class="dim">' + MCU.ui.esc(m.sf) + '</p>' : '')
-      + '<div class="dim" style="margin-top:12px;line-height:1.7">'
-      +   '本作品尚未上映，暂不纳入观影路线、作品资料库、下一部推荐与观影进度统计。'
-      +   '档期与相关资料以官方公布为准。'
-      + '</div>'
-      + '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">'
-      +   '<a class="btn" href="routes.html">查看观影路线</a>'
-      +   '<a class="btn" href="index.html">返回首页</a>'
-      + '</div></div>';
-    return;
-  }
-
   /* 动态标题：让每部作品的详情页拥有独立、不重复的 title（SEO） */
   document.title = m.cn + ' - MCU 宇宙导航';
 
-  var phaseName = { 1: '第一阶段', 2: '第二阶段', 3: '第三阶段', 4: '第四阶段', 5: '第五阶段', 6: '第六阶段' }[m.phase] || ('第 ' + m.phase + ' 阶段');
+  var phaseName = m.phase ? ('第 ' + m.phase + ' 阶段') : '阶段待定';
   var sagaName = m.saga === 'infinity' ? '无限传奇' : '多元宇宙传奇';
   var seen = MCU.progress.isSeen(m.id);
 
@@ -94,7 +75,7 @@
     + '<div class="pos-grid">'
     +   pos(MCU.ui.orderAxisLabel(m), '第 ' + m.ro + ' 部', MCU.ui.releaseLabel(m))
     +   pos('故事时间线', MCU.ui.esc(m.coLabel), '按剧情发生年代排序')
-    +   pos('所属阶段', phaseName, '<span style="color:' + MCU.data.phaseColor(m.phase) + '">●</span> 阶段色')
+    +   pos('所属阶段', phaseName, '<span style="color:' + MCU.data.phaseColor(m.phase) + '">●</span>')
     +   (m.saga
           ? pos('所属传奇', sagaName, m.saga === 'infinity' ? '2008–2019 主线' : '2021 起新篇')
           : pos('内容类型', (MCU.data.typeLabel[m.type] || '内容'), '电影 / 剧集 / 特别呈现 / 短片'))
@@ -116,7 +97,7 @@
       + '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px">'
       +   '<b style="font-size:15px">' + MCU.ui.esc(mode.label) + '</b>'
       +   '<span class="dim2">' + MCU.ui.esc(mode.desc) + '</span>'
-      +   (r.fallback ? '<span class="chip" style="margin-left:auto">综合推荐</span>' : '<span class="chip chip-red" style="margin-left:auto">官方推荐</span>')
+      +   (r.fallback ? '<span class="chip" style="margin-left:auto">综合推荐</span>' : '<span class="chip chip-red" style="margin-left:auto">本站推荐</span>')
       + '</div>'
       + card
       + '<div class="dim" style="font-size:13.5px;margin-top:9px;line-height:1.7">' + MCU.ui.esc(r.why) + '</div>'
@@ -225,12 +206,12 @@
     +   '</div>'
     +   '<a class="btn btn-primary" href="next.html?from=' + m.id + '">找下一部 →</a>'
     + '</div>'
-    + MCU.ui.mpEntry({ variant: 'inline', title: '在小程序标记已看', desc: '纳入你的观影进度和 MCU 轨迹', payload: { type: 'movie', id: m.id } });
+    + MCU.ui.mpEntry({ variant: 'inline', title: '标记已看', desc: '记录保存在这台设备的浏览器里', payload: { type: 'movie', id: m.id } });
 
   box.innerHTML = html;
   box.insertAdjacentHTML('beforeend', '<button class="complain-inline" type="button" data-fb>'
     + '<svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    + '发现信息有误？我要吐槽</button>');
+    + '发现信息有误？反馈问题</button>');
 
   /* ---- 交互 ---- */
   var seenBtn = document.getElementById('seen-btn');
@@ -268,5 +249,6 @@
   });
 })();
 </script>
+<script src="assets/js/footer-09r4.js"></script>
 </body>
 </html>

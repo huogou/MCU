@@ -3,15 +3,16 @@
  * ------------------------------------------------------------
  * 用途：社交流量落地页专题（当前仅「复联5补课路线」）。
  * 页面：h5/special.html  →  /special?id=avengers-doomsday
- * 规格：docs/同步/复联5补课路线专题-H5-设计AI正式规格-V1.md
+ * 规格：同步/复联5补课路线专题-H5-设计AI正式规格-V1.md
  *
  * ── 数据纪律（三条硬约束）──────────────────────────────
  *  1. 本文件**只存引用**：作品名称一律运行时经
  *     MCU.data.get(workId).cn 读取，**禁止在此复制作品数据**。
  *  2. label 仅用于「同 id 多节点」的区分（当前只有洛基 S1/S2），
  *     其余节点 label 一律留 null，**禁止二次命名作品**。
- *  3. 上映日期 / 英文片名 / 复联5 中文片名一律取自
- *     MCU_UPCOMING[upcomingId]，**禁止硬编码**。
+ *  3.（09R2 修订）专题焦点通过 focusWorkId 指向正式或未上映作品，
+ *     一律用 MCU.data.get(focusWorkId) 解析，日期 / 英文名 / 中文名取自该作品；
+ *     MCU_UPCOMING 仅用于未上映作品，与专题焦点和上映状态完全分离，**禁止硬编码**。
  *
  * ── 为什么不放进 routes.js ─────────────────────────────
  *  routes.js 是三端单一数据源（经 sync_data.sh 同步到微信/抖音），
@@ -21,7 +22,8 @@
  *
  * 字段说明：
  *   id           专题 id，与 URL ?id= 同命名空间
- *   upcomingId   MCU_UPCOMING 中的条目 id（Hero 日期 / 英文名 / 中文片名来源）
+ *   focusWorkId  专题当前聚焦的作品 id（正式作品或未上映作品均可；
+ *                通过 MCU.data.get() 解析，与上映状态无关）
  *   title        页面主标题（专题名，非作品名）
  *   tagline      副标题
  *   heroNote     Hero 双 CTA 下方的辅助说明
@@ -35,10 +37,10 @@
 window.MCU_SPECIAL_ROUTES = [
   {
     id: 'avengers-doomsday',
-    upcomingId: 'avengers-5',
+    focusWorkId: 'avengers-5',
 
     title: '复联5补课路线',
-    tagline: '从《终局之战》之后，快速补到《复仇者联盟：末日》',
+    tagline: '从《终局之战》之后，快速补到《毁灭之日》',
     heroNote: '8 部 = 最短路线 · 15 部 = 完整理解路线',
 
     /* 起点条：你在社交平台刷完《复联4》重映之后的「已看完」位置 */

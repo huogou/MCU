@@ -1,0 +1,268 @@
+/* ============================================================
+ * MCU Atlas 2.0 — 基础组件（阶段 1 · 独立增量文件）
+ * ------------------------------------------------------------
+ * 依赖：tokens-2.0.css（须先加载）
+ * 原则：
+ *   1. 全部类名使用 p2- 前缀，不覆盖、不删除任何旧版样式。
+ *   2. 本文件尚未挂载到业务页面；后续阶段按需局部引入。
+ *   3. 组件通过语义令牌取色，在 .p2-immersive 内自动切换深色表面。
+ *   4. 只提供样式，不含 JS，不改变任何业务逻辑。
+ * ============================================================ */
+
+/* ── 页面容器 / 内容区 ─────────────────────────────────── */
+.p2-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--p2-s4);
+  color: var(--p2-text);
+  background: var(--p2-bg);
+  font-family: var(--p2-font);
+  font-size: var(--p2-t-body);
+  line-height: 1.7;
+  /* D3 修复：作为 flex/grid 子项时允许收缩，并允许内部长串断行 */
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.p2-content {
+  padding-block: var(--p2-s7);
+  min-width: 0;
+  max-width: 100%;
+  /* D3 修复：内容区作为文本容器允许长串断行 */
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .p2-container { padding-inline: var(--p2-s4); }
+  .p2-content   { padding-block: var(--p2-s6); }
+}
+
+/* ── 页面标题 / 副标题 ─────────────────────────────────── */
+.p2-title {
+  margin: 0 0 var(--p2-s3);
+  font-family: var(--p2-font-display);
+  font-size: var(--p2-t-h2);
+  font-weight: 700;
+  color: var(--p2-text);
+  line-height: 1.25;
+  /* D3 修复：允许超长无空格字符串（英文/数字）断行，避免撑破容器宽度 */
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-width: 100%;
+}
+.p2-subtitle {
+  margin: 0 0 var(--p2-s5);
+  font-size: var(--p2-t-body);
+  color: var(--p2-text-2);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-width: 100%;
+}
+
+/* ── 基础按钮 ──────────────────────────────────────────── */
+.p2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--p2-s2);
+  /* D2 修复：min-height 与 min-width 统一使用 --p2-tap-min(44px)，
+     保证实际触控热区高度达标（此前高度 40px / 小按钮 32px 低于 44px）。
+     align-items:center 保证文字在增高后仍垂直居中，不发生错位。 */
+  min-height: var(--p2-tap-min);
+  min-width: var(--p2-tap-min);
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--p2-r-pill);
+  font: inherit;
+  font-size: var(--p2-t-body);
+  line-height: 1.4;
+  color: var(--p2-text);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  /* D3 修复：长按钮文案可断行，避免按钮宽度撑破容器 */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: transform var(--p2-dur-1) var(--p2-ease),
+              background-color var(--p2-dur-1) var(--p2-ease),
+              border-color var(--p2-dur-1) var(--p2-ease);
+}
+.p2-btn:active { transform: scale(var(--p2-press-scale)); }
+.p2-btn:focus-visible {
+  outline: var(--p2-focus) solid var(--p2-focus-color);
+  outline-offset: 2px;
+}
+.p2-btn--primary {
+  color: var(--p2-on-cinema);
+  background: var(--p2-ink);
+}
+.p2-btn--primary:hover { background: var(--p2-red); }
+.p2-btn--ghost {
+  border-color: var(--p2-border-strong);
+  background: transparent;
+}
+.p2-btn--ghost:hover { border-color: var(--p2-accent); color: var(--p2-accent); }
+.p2-btn--quiet { padding-inline: var(--p2-s2); }
+.p2-btn--quiet:hover { color: var(--p2-accent); }
+/* D2 修复：小按钮同样保持 44px 触控高度，仅缩小字号与内边距，
+   视觉密度与触控热区解耦，避免为迁就热区而牺牲可点性。 */
+.p2-btn--sm {
+  min-height: var(--p2-tap-min);
+  min-width: var(--p2-tap-min);
+  padding: 0 var(--p2-s3);
+  font-size: var(--p2-t-small);
+}
+.p2-btn[disabled], .p2-btn[aria-disabled="true"] {
+  /* D1 修复：不再使用整元素 opacity（会让文字与背景合成后对比度跌到 2.61:1）。
+     改为独立指定禁用态的底色、文字色与边框色。
+     使用语义令牌 --p2-text-2 / --p2-surface-2 / --p2-border-strong，
+     在 .p2-immersive 内会一并重映射到深色表面，避免深色区对比度不足。
+     浅色区：#6B635C on #FBF9F6 = 5.61:1；深色沉浸区：#9C9186 on #211C18 = 5.47:1。 */
+  color: var(--p2-text-2);
+  background: var(--p2-surface-2);
+  border-color: var(--p2-border-strong);
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+}
+.p2-btn[disabled]:hover, .p2-btn[aria-disabled="true"]:hover {
+  color: var(--p2-text-2);
+  background: var(--p2-surface-2);
+  border-color: var(--p2-border-strong);
+}
+
+/* ── 信息卡片 ──────────────────────────────────────────── */
+.p2-card {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: var(--p2-r-md);
+  box-shadow: var(--p2-sh-1);
+  padding: var(--p2-s5);
+  color: var(--p2-text);
+  /* D3 修复：卡片作为 grid/flex 子项时允许收缩，内部长文本可断行 */
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.p2-card--raised { box-shadow: var(--p2-sh-2); }
+
+/* ── 标签与状态徽标 ────────────────────────────────────── */
+.p2-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--p2-s2);
+  border: 1px solid var(--p2-border);
+  border-radius: var(--p2-r-xs);
+  font-size: var(--p2-t-caption);
+  color: var(--p2-text-2);
+  background: var(--p2-surface-2);
+  /* D3 修复：长标签文本可断行且不撑破容器 */
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.p2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 var(--p2-s2);
+  border-radius: var(--p2-r-pill);
+  font-size: var(--p2-t-caption);
+  font-weight: 600;
+  color: var(--p2-text-2);
+  background: var(--p2-surface-2);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.p2-badge--accent  { color: var(--p2-accent);  background: var(--p2-accent-soft); }
+.p2-badge--success { color: var(--p2-success); background: var(--p2-surface-2); }
+.p2-badge--warning { color: var(--p2-warning); background: var(--p2-surface-2); }
+
+/* ── 分隔线 ────────────────────────────────────────────── */
+.p2-divider {
+  height: 1px;
+  border: 0;
+  margin-block: var(--p2-s5);
+  background: var(--p2-border);
+}
+
+/* ── 空状态 ────────────────────────────────────────────── */
+.p2-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--p2-s3);
+  padding: var(--p2-s8) var(--p2-s5);
+  text-align: center;
+  color: var(--p2-text-2);
+  border: 1px dashed var(--p2-border-strong);
+  border-radius: var(--p2-r-md);
+  background: var(--p2-surface-2);
+  /* D3 修复：空状态内长文本可断行，不撑破容器 */
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.p2-empty > * { max-width: 100%; overflow-wrap: anywhere; }
+
+/* ── 加载状态 ──────────────────────────────────────────── */
+.p2-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p2-s2);
+  color: var(--p2-text-2);
+  font-size: var(--p2-t-small);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.p2-loading::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--p2-border-strong);
+  border-top-color: var(--p2-accent);
+  border-radius: 50%;
+  animation: p2-spin .8s linear infinite;
+}
+@keyframes p2-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .p2-loading::before { animation-duration: 0ms; }
+}
+
+/* ── 基础表单控件 ──────────────────────────────────────── */
+.p2-label {
+  display: block;
+  margin-bottom: var(--p2-s2);
+  font-size: var(--p2-t-small);
+  color: var(--p2-text-2);
+  overflow-wrap: anywhere;
+}
+.p2-input, .p2-select, .p2-textarea {
+  width: 100%;
+  min-height: var(--p2-tap-min);
+  padding: var(--p2-s2) var(--p2-s3);
+  border: 1px solid var(--p2-border-strong);
+  border-radius: var(--p2-r-xs);
+  font: inherit;
+  font-size: var(--p2-t-body);
+  color: var(--p2-text);
+  background: var(--p2-surface);
+  /* D3 修复：表单控件允许收缩，内部长文本不撑破容器 */
+  min-width: 0;
+  max-width: 100%;
+}
+.p2-textarea {
+  min-height: 96px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.p2-input:focus-visible, .p2-select:focus-visible, .p2-textarea:focus-visible {
+  outline: var(--p2-focus) solid var(--p2-focus-color);
+  outline-offset: 1px;
+}
+.p2-input::placeholder, .p2-textarea::placeholder { color: var(--p2-text-3); }
+.p2-form-row { margin-bottom: var(--p2-s4); min-width: 0; max-width: 100%; }

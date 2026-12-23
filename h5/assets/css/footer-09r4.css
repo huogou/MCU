@@ -1,0 +1,123 @@
+/* ============================================================
+ * MCU Atlas 2.0 · 09R4 页脚样式
+ * ------------------------------------------------------------
+ * 只覆盖 .foot.foot-r4 内部结构，不改 .foot 原有外观基调：
+ * 与站点浅色内容区一致（纸色底 + 墨色字），不使用深色法律公告块。
+ * 变量取自 style.css（全站页面均引入），缺失时回落到字面值。
+ * ============================================================ */
+
+.foot.foot-r4 {
+  padding: 34px 0 44px;
+  color: var(--text-2, #6B635C);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ── 顶部：品牌 + 反馈 ── */
+.r4f-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border, #E3DED7);
+}
+.r4f-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.r4f-mark {
+  flex: none;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  /* 固定深底白字：页脚在浅色页面与深色首屏尾段都会出现，跟随变量会失去对比 */
+  background: #14110F;
+  color: #F7F5F2;
+  font-family: var(--p2-font-display, Georgia, "Songti SC", serif);
+  font-size: 16px; font-weight: 700;
+  line-height: 1;
+}
+.r4f-brand-tx { display: flex; flex-direction: column; min-width: 0; }
+.r4f-brand-tx b {
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  color: var(--text, #141110);
+}
+.r4f-brand-tx span {
+  font-size: 12px; line-height: 1.5;
+  color: var(--text-3, #8D847C);
+}
+.r4f-fb { margin-top: 0; flex: none; }
+
+/* ── 三列正文 ── */
+.r4f-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 34px;
+  padding: 22px 0 4px;
+}
+.r4f-col { min-width: 0; }
+.r4f-col h3 {
+  margin: 0 0 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text, #141110);
+  letter-spacing: .02em;
+}
+.r4f-col p {
+  margin: 0 0 8px;
+  font-size: 12.8px;
+  line-height: 1.85;
+  color: var(--text-2, #6B635C);
+  overflow-wrap: break-word;
+}
+.r4f-col p:last-child { margin-bottom: 0; }
+
+/* ── 口径说明（进度存储 / 免责） ── */
+.r4f-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #E3DED7);
+}
+.r4f-note p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--text-2, #6B635C);
+  max-width: 76em;
+}
+.r4f-note p:last-child { margin-bottom: 0; }
+.r4f-note .r4f-dis { color: var(--text-3, #8D847C); }
+
+/* ── 小程序入口（沿用既有 mp-foot 组件样式） ── */
+.r4f-mp { margin-top: 18px; }
+.r4f-mp .mp-foot { margin-bottom: 0; }
+
+/* ── 底部一行 ── */
+.r4f-bottom {
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: .03em;
+  color: var(--text-3, #8D847C);
+}
+
+/* 首页底部「继续观看」固定快捷条会压住页脚末行，出现时给它让出空间 */
+body:has(#p2h-bar) .foot.foot-r4 { padding-bottom: 96px; }
+
+/* ── 响应式 ── */
+@media (max-width: 900px) {
+  .r4f-grid { grid-template-columns: 1fr; gap: 18px; }
+  .r4f-col p { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .foot.foot-r4 { padding: 26px 0 34px; }
+  .r4f-top { padding-bottom: 14px; }
+  .r4f-brand-tx span { font-size: 11.5px; }
+  .r4f-grid { padding-top: 18px; gap: 16px; }
+  .r4f-note { margin-top: 14px; padding-top: 14px; }
+  .r4f-note p,
+  .r4f-col p { font-size: 12.5px; line-height: 1.8; }
+  .r4f-bottom { margin-top: 16px; }
+}

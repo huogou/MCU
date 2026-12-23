@@ -5,167 +5,300 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>MCU 观影导航 - 漫威电影观看顺序与观影路线规划</title>
-<meta name="description" content="从第一部《钢铁侠》到未来 MCU 作品，帮你找到属于自己的观看路线。提供 11 条观影路线、上映预告、电影资料库与观影进度记录。">
+<meta name="description" content="从第一部《钢铁侠》到未来 MCU 作品，帮你找到属于自己的观看路线。提供 11 条观影路线、上映预告、作品库与观影进度记录。">
 <meta name="keywords" content="漫威观影导航,漫威电影观看顺序,MCU时间线,漫威电影上映顺序,MCU观影路线">
-<link rel="canonical" data-static="1" href="https://www.mcuatlas.xyz/">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css">
 <link rel="stylesheet" href="assets/css/v3-forum.css">
 <link rel="stylesheet" href="assets/css/v2n-news.css">
 <link rel="stylesheet" href="assets/css/v1-special.css">
+<link rel="stylesheet" href="assets/css/tokens-2.0.css">
+<link rel="stylesheet" href="assets/css/base-2.0.css">
+<link rel="stylesheet" href="assets/css/home-2.0.css">
+<link rel="stylesheet" href="assets/css/home-09.css">
+<link rel="stylesheet" href="assets/css/home-09r3.css">
+<link rel="stylesheet" href="assets/css/footer-09r4.css">
 </head>
-<body>
+<body data-page="home">
 
 <div id="app-nav"></div>
 
-<main class="v2">
+<main class="p2-home">
 
-  <!-- ============ 1. HERO ============ -->
-  <section class="v2-hero" data-section-label="首页">
-    <div class="v2-hero-bg" aria-hidden="true"></div>
-    <div class="v2-hero-stars" aria-hidden="true" id="v2-stars"></div>
-    <div class="v2-hero-inner">
-      <span class="v2-hero-badge"><i></i>MCU 观影导航</span>
-      <h1 class="v2-hero-title">漫威观影导航</h1>
-      <p class="v2-hero-sub">从第一部钢铁侠，到未来 MCU 作品，帮你找到属于自己的观看路线。</p>
-      <div class="v2-hero-actions">
-        <a class="v2-btn v2-btn-primary" href="routes.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          规划路线
-        </a>
-        <a class="v2-btn v2-btn-ghost" href="routes.html?r=chrono">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-          查看时间线
-        </a>
+  <!-- P1-02：本页六项导航（长短标签）；旧全局导航由首页局部 CSS 隐藏，不修改 app.js -->
+  <nav class="p2-home-subnav" aria-label="本页导航">
+    <div class="p2-home-subnav-in">
+      <a class="p2-home-brand r9-brand" href="#top">
+        <span class="r9-mark" aria-hidden="true">M</span>
+        <span class="r9-brand-tx">MCU Atlas</span>
+      </a>
+      <div class="p2-home-navlinks" role="group" aria-label="六项导航">
+        <a class="p2-home-subnav-link" href="#top" aria-current="page"><span class="lg">首页</span><span class="sm">首页</span></a>
+        <a class="p2-home-subnav-link" href="#library-grid"><span class="lg">作品库</span><span class="sm">资料库</span></a>
+        <a class="p2-home-subnav-link" href="routes.html"><span class="lg">观影路线</span><span class="sm">路线</span></a>
+        <a class="p2-home-subnav-link" href="routes.html?r=chrono"><span class="lg">时间线</span><span class="sm">时间线</span></a>
+        <a class="p2-home-subnav-link" href="#heroes"><span class="lg">英雄图鉴</span><span class="sm">图鉴</span></a>
+        <a class="p2-home-subnav-link" href="#progress-card"><span class="lg">我的漫威</span><span class="sm">我的</span></a>
       </div>
-      <div class="v2-hero-stats">
-        <div class="v2-stat"><b id="stat-count">—</b><span>部内容 · 电影 · 剧集 · 短片</span></div>
-        <div class="v2-stat"><b id="stat-routes">—</b><span>条路线</span></div>
-        <div class="v2-stat"><b id="stat-phases">—</b><span>个叙事阶段</span></div>
+      <div class="p2-home-navtools">
+        <a class="p2-home-progress-pill" href="#progress-card">已看 <b id="p2h-nav-seen">0</b> / <b id="p2h-nav-total">—</b></a>
+        <a class="p2-home-nav-cta" href="routes.html">开始探索</a>
       </div>
     </div>
-  </section>
+  </nav>
 
-  <!-- ============ 1.5 专题入口横幅（复联5补课路线 · 影片上映后撤除） ============
-       规格：docs/同步/复联5补课路线专题-首页入口卡规格-V1.md
-       样式：assets/css/v1-special.css 的 .v2-topic-* 块（Token 全复用，禁改 v2.css / style.css）
-       日期与英文名运行时取 MCU_UPCOMING['avengers-5']，禁硬编码（见本文件脚本「专题入口横幅」）
-       撤除：删除本 section + head 的 v1-special.css link + CSS 中 .v2-topic-* 块 -->
-  <section class="v2-topic" id="v2-topic" data-section-label="专题">
-    <a class="v2-topic-card" id="v2-topic-card" href="special.html?id=avengers-doomsday">
-      <div class="v2-topic-txt">
-        <span class="v2-topic-tag"><i></i>专题</span>
-        <h2 class="v2-topic-title">复联5补课路线</h2>
-        <span class="v2-topic-line"></span>
-        <p class="v2-topic-sub">复联5之前，先看这 8 部</p>
-        <span class="v2-topic-btn">进入专题 →</span>
+  <!-- ============ 01 HERO ============ -->
+  <section class="p2-home-sec p2-home-sec--dark p2-home-hero r9-hero" id="top" data-section-label="首页">
+    <!-- 09：Hero 原创宇宙底图（横版 / 竖版），失败时回落 CSS 星云与星点 -->
+    <div class="r9-hero-fallback" aria-hidden="true"></div>
+    <!-- 09R3：横版 + 竖版各一张，<picture> 按视口只请求其中一张（≤720 走竖图），不产生双请求 -->
+    <picture class="r9-hero-picture">
+      <source media="(max-width: 720px)" srcset="assets/brand/hero-space-1080x1920.webp" width="1080" height="1920">
+      <img class="r9-hero-bg" src="assets/brand/hero-space-1440.webp" width="2047" height="1152"
+        alt="" fetchpriority="high" decoding="async"
+        onerror="this.style.display='none';">
+    </picture>
+    <div class="r9-hero-veil" aria-hidden="true"></div>
+    <div class="r3-hero-stars" aria-hidden="true"></div>
+    <div class="r3-hero-orbit" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" focusable="false">
+        <circle cx="200" cy="200" r="196" stroke="rgba(244,239,233,.10)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="152" stroke="rgba(232,180,154,.26)" stroke-width="1" stroke-dasharray="3 8"/>
+        <ellipse cx="200" cy="200" rx="196" ry="72" stroke="rgba(244,239,233,.13)" stroke-width="1" transform="rotate(-18 200 200)"/>
+        <ellipse cx="200" cy="200" rx="176" ry="50" stroke="rgba(196,41,31,.34)" stroke-width="1" transform="rotate(24 200 200)"/>
+        <circle cx="200" cy="4" r="3.2" fill="#E8B49A"/>
+        <circle cx="352" cy="286" r="2.4" fill="#F4EFE9" opacity=".8"/>
+        <circle cx="60" cy="128" r="2" fill="#E8B49A" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="p2-home-wrap p2-home-hero-in">
+      <div class="p2-home-hero-main">
+        <div class="r9-brandblock">
+          <span class="r9-bmark" aria-hidden="true">M</span>
+          <span class="r9-btx">MCU ATLAS</span>
+        </div>
+        <span class="p2-home-eyebrow">MCU 宇宙导航 · 观影决策</span>
+        <p class="r3-hero-kicker">Marvel Cinematic Universe</p>
+        <h1 class="p2-home-h1">按正确顺序，<br>走进漫威电影宇宙</h1>
+        <p class="p2-home-hero-lead">从第一部《钢铁侠》到未来的 MCU 作品，先选一条路线，再一部一部看下去。</p>
+        <div class="r3-hero-line" aria-hidden="true"></div>
+        <div class="p2-home-cta">
+          <a class="p2-btn p2-btn--primary" href="routes.html">开始探索</a>
+          <a class="p2-btn p2-btn--ghost" href="#routes">查看观影路线</a>
+        </div>
+        <div class="p2-home-stats" id="p2h-stats"></div>
       </div>
-      <div class="v2-topic-date">
-        <b class="v2-topic-date-d" id="topic-date-d">—</b>
-        <span class="v2-topic-date-en" id="topic-date-en"></span>
-      </div>
-    </a>
-  </section>
-
-  <!-- ============ 2. 观影路线 ============ -->
-  <section class="v2-section" id="v2-routes" data-section-label="观影路线">
-    <div class="v2-inner">
-      <div id="routes-title"></div>
-      <div class="v2-pills" id="route-pills"></div>
-      <div class="v2-rail" id="route-rail"></div>
-      <a class="v2-more" id="route-more" href="route-detail.html?id=newcomer">查看这条完整路线 →</a>
+      <aside class="p2-home-nextcard" id="p2h-next" aria-label="你的下一部"></aside>
     </div>
   </section>
 
-  <div class="v2-rule"></div>
-
-  <!-- ============ 3. 上映预告（漫威未来计划） ============ -->
-  <section class="v2-section" id="v2-upcoming" data-section-label="漫威未来计划">
-    <div class="v2-inner">
-      <div id="upcoming-title"></div>
-      <div class="v2-tl" id="upcoming-timeline"></div>
-    </div>
-  </section>
-
-  <div class="v2-rule"></div>
-
-  <!-- ============ 4. 电影资料库 ============ -->
-  <section class="v2-section" id="v2-library" data-section-label="电影资料库">
-    <div class="v2-inner">
-      <div id="library-title"></div>
-      <div class="v2-pills" id="phase-pills"></div>
-      <div class="v2-pills v2-pills--sub" id="type-pills"></div>
-      <div class="v2-grid" id="library-grid"></div>
-      <button class="v2-more" id="library-more" type="button" hidden></button>
-    </div>
-  </section>
-
-  <div class="v2-rule"></div>
-
-  <!-- ============ 5. 我的 MCU ============ -->
-  <section class="v2-section" id="v2-mine" data-section-label="我的 MCU">
-    <div class="v2-inner">
-      <div id="mine-title"></div>
-      <div id="progress-card"></div>
-      <div id="seen-slot"></div>
-      <div id="ach-slot"></div>
-      <div id="milestone-slot"></div>
-    </div>
-  </section>
-
-  <div class="v2-rule"></div>
-
-  <!-- ============ 6. 社区入口（预留，不可交互） ============ -->
-  <section class="v2-section" id="v2-community-sec" data-section-label="社区">
-    <div class="v2-inner">
-      <div id="community-title"></div>
-      <div id="community-slot"></div>
-    </div>
-  </section>
-
-  <!-- ============ 7. 最新漫威资讯（V2.2 新增） ============ -->
-  <section class="v2-section" id="v2-news" data-section-label="最新漫威资讯">
-    <div class="v2-inner">
-      <div id="news-title"></div>
-      <div class="v2n-home-list" id="news-list"></div>
-    </div>
-  </section>
-
-  <!-- ============ 8. 快捷入口 + 小程序入口 ============ -->
-  <section class="v2-section" id="v2-entry" data-section-label="小程序">
-    <div class="v2-inner">
-      <div class="v2-quick">
-        <a class="v2-quick-item" href="next.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
-          <span><b>下一部看什么</b><span>告诉我你看到哪了</span></span>
-        </a>
-        <a class="v2-quick-item" href="map.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-          <span><b>宇宙关系地图</b><span>看清作品之间的关联</span></span>
-        </a>
-      </div>
-
-      <div class="v2-mp" style="margin-top:14px">
-        <div class="v2-mp-title">在小程序里继续</div>
-        <div class="v2-mp-desc">记录已看作品、保存观影路线，换设备也能接着看。</div>
-        <div class="v2-mp-btns">
-          <button class="v2-mp-btn v2-mp-btn--wechat" type="button"
-                  data-mp-title="MCU 观影导航 · 微信小程序"
-                  data-mp-desc="记录进度 · 保存路线 · 生成你的 MCU 档案">微信小程序</button>
-          <button class="v2-mp-btn v2-mp-btn--douyin" type="button"
-                  data-mp-title="MCU 观影导航 · 抖音小程序"
-                  data-mp-desc="记录进度 · 保存路线 · 生成你的 MCU 档案">抖音小程序</button>
+  <!-- ============ 02 继续旅程（我的漫威） ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="progress-card" data-section-label="我的 MCU">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">继续你的漫威旅程</span>
+          <h2 class="p2-home-title">我的 MCU 进度</h2>
+          <p class="p2-home-sub">进度只保存在这台设备的浏览器里，不上传、也不跨设备同步。</p>
         </div>
       </div>
+      <div class="p2-home-journey" id="p2h-journey"></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 观影路线 ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="routes" data-section-label="观影路线">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">选择你的观影路线</span>
+          <h2 class="p2-home-title">观影路线</h2>
+          <p class="p2-home-sub">三条主线任选一条，节点顺序就是建议的观看顺序。</p>
+        </div>
+        <a class="p2-home-more" href="routes.html">全部 11 条路线 →</a>
+      </div>
+      <div class="p2-home-routes" id="p2h-route-cards" role="group" aria-label="观影路线"></div>
+      <div class="p2-home-rail-head">
+        <span class="p2-home-rail-title" id="p2h-rail-caption">路线节点</span>
+        <div class="p2-home-rail-tools">
+          <button class="p2-home-round" type="button" id="p2h-rail-prev" data-h2-rail-prev aria-label="向左滚动">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="p2-home-round" type="button" id="p2h-rail-next" data-h2-rail-next aria-label="向右滚动">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="p2-home-rail" id="p2h-rail"></div>
+      <div style="margin-top:var(--p2-s5)">
+        <a class="p2-home-more" id="p2h-rail-more" href="route-detail.html?id=newcomer">查看完整路线 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 复联5专题 ============ -->
+  <section class="p2-home-sec p2-home-sec--dark" id="topic" data-section-label="专题">
+    <div class="p2-home-wrap">
+      <div class="p2-home-topic r9-topic r3-topic" id="p2h-topic"></div>
+    </div>
+  </section>
+
+  <!-- ============ 05 时间线 + 未来档期 ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="timeline" data-section-label="时间线">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">时间线与接下来的作品</span>
+          <h2 class="p2-home-title">时间线</h2>
+          <p class="p2-home-sub">按上映顺序或故事顺序浏览各阶段作品。</p>
+        </div>
+        <a class="p2-home-more" href="routes.html?r=chrono">完整时间线 →</a>
+      </div>
+      <div class="p2-home-order" id="p2h-order" role="group" aria-label="时间线排序">
+        <button class="p2-home-order-btn" type="button" data-h2-order="release" aria-pressed="true">上映顺序</button>
+        <button class="p2-home-order-btn" type="button" data-h2-order="chrono" aria-pressed="false">故事顺序</button>
+      </div>
+      <div class="p2-home-tl" id="p2h-tl-rail" role="group" aria-label="叙事阶段"></div>
+      <div class="p2-home-tl-panel" id="p2h-tl-panel"></div>
+      <div class="p2-home-up-h">
+        <div class="p2-home-head">
+          <div class="p2-home-head-l">
+            <h2 class="p2-home-title" style="font-size:var(--p2-t-h3)">接下来的作品</h2>
+          </div>
+        </div>
+      </div>
+      <div class="p2-home-up" id="p2h-upcoming"></div>
+    </div>
+  </section>
+
+  <!-- ============ 06 作品库 ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="library" data-section-label="作品库">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">作品索引</span>
+          <h2 class="p2-home-title">作品库</h2>
+          <p class="p2-home-sub">按阶段与类型筛选，点开看详情与观看关系。</p>
+        </div>
+        <span class="p2-home-lib-count" id="p2h-lib-count"></span>
+        <button class="p2-btn p2-btn--ghost p2-btn--sm p2-lib-filter-btn" type="button" data-h2-sheet-open>筛选作品</button>
+      </div>
+      <div class="p2-home-filters">
+        <div class="p2-home-filter-g" id="p2h-phase-pills" role="group" aria-label="按阶段筛选"></div>
+        <div class="p2-home-filter-g" id="p2h-type-pills" role="group" aria-label="按类型筛选"></div>
+      </div>
+      <div class="p2-home-grid" id="library-grid"></div>
+      <button class="p2-home-more-btn" id="p2h-lib-more" type="button" data-h2-lib-more hidden>展开更多</button>
+    </div>
+  </section>
+
+  <!-- ============ 07 英雄 ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="heroes" data-section-label="英雄图鉴">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">英雄图鉴</span>
+          <h2 class="p2-home-title">出场英雄</h2>
+          <p class="p2-home-sub">24 位角色使用对应的真实形象图（一一对应，不与他人混用）；角色资料与关联作品来自本站数据。</p>
+        </div>
+      </div>
+      <div class="p2-home-heroes" id="p2h-heroes" role="group" aria-label="英雄"></div>
+      <div class="p2-home-chips-wrap">
+        <div class="p2-home-panel-h"><b>全部角色</b><span>共 24 位</span></div>
+        <div class="p2-home-chips" id="p2h-hero-chips" role="group" aria-label="全部角色"></div>
+      </div>
+      <div class="p2-home-herodetail" id="p2h-hero-detail" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ 08 最新资讯 ============ -->
+  <section class="p2-home-sec p2-home-sec--paper" id="news" data-section-label="最新漫威资讯">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">资讯速览</span>
+          <h2 class="p2-home-title">最新漫威资讯</h2>
+          <p class="p2-home-sub">漫威电影宇宙相关动态与作品消息。当前资讯为示例内容，尚未接入正式内容源。</p>
+        </div>
+        <a class="p2-home-more" href="news.html">全部资讯 →</a>
+      </div>
+      <div class="p2-home-news" id="p2h-news"></div>
+    </div>
+  </section>
+
+  <!-- ============ 09 多端入口 ============ -->
+  <section class="p2-home-sec p2-home-sec--dark" id="platform" data-section-label="多端入口">
+    <div class="p2-home-wrap">
+      <div class="p2-home-head">
+        <div class="p2-home-head-l">
+          <span class="p2-home-eyebrow">更多入口</span>
+          <h2 class="p2-home-title">继续探索 MCU</h2>
+          <p class="p2-home-sub">找下一部、看关系图、聊观后感，或者在小程序里继续。</p>
+        </div>
+      </div>
+      <div id="p2h-platform"></div>
     </div>
   </section>
 
 </main>
 
 <div id="app-foot"></div>
+
+<div class="p2-home-sheet" id="p2h-sheet" role="dialog" aria-modal="true" aria-label="筛选作品">
+  <div class="p2-home-sheet-mask" data-h2-sheet-close></div>
+  <div class="p2-home-sheet-box">
+    <div class="p2-home-sheet-h">
+      <b>筛选作品</b>
+      <button class="p2-home-sheet-close" type="button" data-h2-sheet-close aria-label="关闭筛选">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="p2-home-sheet-g">
+      <h4>阶段</h4>
+      <div class="p2-home-filter-g" id="p2h-sheet-phase" role="group" aria-label="按阶段筛选"></div>
+    </div>
+    <div class="p2-home-sheet-g">
+      <h4>类型</h4>
+      <div class="p2-home-filter-g" id="p2h-sheet-type" role="group" aria-label="按类型筛选"></div>
+    </div>
+    <div class="p2-home-sheet-count" id="p2h-sheet-count"></div>
+    <div class="p2-home-sheet-acts">
+      <button class="p2-home-sheet-reset" type="button" data-h2-sheet-reset>重置</button>
+      <button class="p2-btn p2-btn--primary p2-home-sheet-apply" type="button" id="p2h-sheet-apply" data-h2-sheet-apply>查看作品</button>
+    </div>
+  </div>
+</div>
+
+<div class="p2-home-modal" id="p2h-clear-modal" role="dialog" aria-modal="true" aria-labelledby="p2h-clear-title" data-h2-modal-mask>
+  <div class="p2-home-modal-box">
+    <h3 class="p2-home-modal-t" id="p2h-clear-title">清空本机的全部观影记录？</h3>
+    <p class="p2-home-modal-b">将清空本机保存的：已看 N 部、关注、收藏、路线选择与里程碑提示记录。</p>
+    <p class="p2-home-modal-n">首页、作品详情与路线页读取的是同一条本机记录，清空后这些页面显示的进度会一并归零。此操作不可撤销。</p>
+    <div class="p2-home-modal-acts">
+      <button class="p2-btn p2-btn--ghost p2-btn--sm p2-modal-cancel" type="button" data-h2-clear-cancel>取消</button>
+      <button class="p2-btn p2-btn--sm p2-modal-danger" type="button" data-h2-clear-ok>确认清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- P0-02：吸底条独立组件 .p2-dock，与进度条 .p2-bar 彻底分离 -->
+<div class="p2-dock" id="p2h-bar" role="region" aria-label="继续观看快捷条">
+  <span class="p2-dock-body">
+    <b class="p2-dock-tx" id="p2h-bar-title">继续观看</b>
+    <span class="p2-dock-sub">标记已看，进度立即更新</span>
+  </span>
+  <button class="p2-btn p2-btn--primary p2-btn--sm p2-dock-btn" type="button" id="p2h-bar-mark" data-h2-seen="">标记为已看</button>
+  <button class="p2-dock-close" type="button" data-h2-dock-close aria-label="关闭继续观看提示">×</button>
+</div>
+
+<button class="p2-home-top" type="button" id="p2h-top" data-h2-top aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div class="p2-home-toast" id="p2h-toast" role="status" aria-live="polite"></div>
 
 <script src="data/movies.js"></script>
 <script src="data/upcoming.js"></script>
@@ -181,368 +314,16 @@
 <script src="data/visuals.js"></script>
 <script src="data/community.js"></script>
 <script src="data/news.js"></script>
+<script src="data/special-routes.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/components.js"></script>
+<script src="assets/js/home-2.0.js"></script>
 <script>
-(function () {
-  var V2 = window.MCU.v2;
-  MCU.ui.mount('index.html');
-
-  /* ---------- Hero 星点（静态，无动画） ---------- */
-  (function stars() {
-    var box = document.getElementById('v2-stars');
-    if (!box) return;
-    var pos = [[8,14,2],[13,71,1.6],[21,44,2.6],[9,87,1.4],[27,21,1.8],
-               [6,57,1.2],[33,79,2],[17,33,1.4],[24,8,1.8],[12,63,1.2]];
-    box.innerHTML = pos.map(function (p) {
-      var s = p[2];
-      return '<span class="v2-star" style="top:' + p[0] + '%;left:' + p[1] + '%;width:' + s
-           + 'px;height:' + s + 'px"></span>';
-    }).join('');
+  (function () {
+    MCU.ui.mount('index.html');
+    if (MCU.home && MCU.home.init) MCU.home.init();
   })();
-
-  /* ---------- Hero 统计（动态取自数据，不硬编码） ---------- */
-  (function stats() {
-    var c = MCU.data.counts();
-    var total = c.movie + c.series + c.special + c.short;
-    var maxPhase = 0;
-    MCU.data.all.forEach(function (m) { if (m.phase > maxPhase) maxPhase = m.phase; });
-    setText('stat-count', total);
-    setText('stat-routes', MCU.data.routes.length);
-    setText('stat-phases', maxPhase);
-  })();
-  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
-
-  /* ==========================================================
-   * 模块 2：观影路线（电影卡片流）
-   * 指令第五节：每个节点 = 海报 / 发布时间 / MCU 阶段 / 已观看状态
-   * ========================================================== */
-  var ROUTE_PICKS = ['newcomer', 'release', 'chrono'];
-  var RAIL_CAP = 12;                       /* 首屏只渲染前 12 个节点，控制请求数 */
-  var curRoute = ROUTE_PICKS[0];
-
-  document.getElementById('routes-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'WATCH ORDER',
-    title: '观影路线',
-    sub: '选一条路线，按节点顺序看',
-    moreHref: 'routes.html',
-    moreText: '全部路线'
-  });
-
-  function renderRoutePills() {
-    document.getElementById('route-pills').innerHTML = ROUTE_PICKS.map(function (id) {
-      var r = MCU.data.routeById(id);
-      if (!r) return '';
-      var n = MCU.data.expandRoute(r).length;
-      return '<button class="v2-pill' + (id === curRoute ? ' on' : '') + '" type="button" data-route="'
-        + r.id + '">' + MCU.ui.esc(r.name) + ' · ' + n + ' 部</button>';
-    }).join('');
-  }
-
-  function renderRoute() {
-    var r = MCU.data.routeById(curRoute);
-    if (!r) return;
-    var list = MCU.data.expandRoute(r);
-    var head = list.slice(0, RAIL_CAP);
-    document.getElementById('route-rail').innerHTML = head.length
-      ? head.map(function (m) { return V2.movieCard(m, { sub: 'date' }); }).join('')
-      : '<div class="v2-empty">这条路线暂无内容</div>';
-
-    var more = document.getElementById('route-more');
-    /* V2.2 策划拍板 1A：本入口改指新的路线详情页体系（route-detail.html?id=…）。
-       仅此一处 href 改动，首页结构/视觉/其他内容维持 V2.1 收口状态；
-       routes.html（11 条路线总览）仍由区块标题「全部路线」与导航进入。 */
-    more.href = 'route-detail.html?id=' + r.id;
-    more.textContent = '查看「' + r.name + '」全部 ' + list.length + ' 部 →';
-    if (list.length) {
-      document.getElementById('route-pills').setAttribute('aria-label', r.tagline || r.name);
-    }
-  }
-
-  document.getElementById('route-pills').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.v2-pill') : null;
-    if (!b) return;
-    curRoute = b.getAttribute('data-route');
-    renderRoutePills();
-    renderRoute();
-  });
-
-  renderRoutePills();
-  renderRoute();
-
-  /* ==========================================================
-   * 模块 3：上映预告（漫威未来计划 · 时间轴）
-   * 数据独立来源：data/upcoming.js → window.MCU_UPCOMING
-   * ========================================================== */
-  var UP = window.MCU_UPCOMING || [];
-
-  /* ==========================================================
-   * 模块 1.5：专题入口横幅（复联5补课路线）
-   * 规格：docs/同步/复联5补课路线专题-首页入口卡规格-V1.md
-   * 数据纪律：日期与英文名一律运行时取自 MCU_UPCOMING['avengers-5']，
-   *           本文件不出现任何字面量上映日期 / 英文片名。
-   * 撤除：影片上映后连同 .v2-topic-* 样式一并移除，首页即恢复原状。
-   * ========================================================== */
-  (function topicBanner() {
-    var u = null;
-    for (var i = 0; i < UP.length; i++) if (UP[i].id === 'avengers-5') { u = UP[i]; break; }
-    if (!u) return;
-    var d = String(u.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    var dEl = document.getElementById('topic-date-d');
-    var eEl = document.getElementById('topic-date-en');
-    if (dEl && d) dEl.textContent = d[1] + '.' + d[2] + '.' + d[3];
-    /* 短英文名取 en 冒号后半段（与专题页终点条同一口径），不落库、不硬编码 */
-    if (eEl) eEl.textContent = String(u.en || '').split(':').pop().trim().toUpperCase();
-  })();
-  document.getElementById('upcoming-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'WHAT\'S NEXT',
-    title: '漫威未来计划',
-    sub: UP.length ? '已公布的 ' + UP.length + ' 部未来作品' : '暂无已公布作品'
-  });
-  document.getElementById('upcoming-timeline').innerHTML = V2.timeline(UP);
-
-  /* V2.1 推荐关注：委托点击，复用进度里的 想看 存储 */
-  (function bindFollow() {
-    var box = document.getElementById('upcoming-timeline');
-    if (!box) return;
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.v2-tl-follow') : null;
-      if (!b) return;
-      e.preventDefault();
-      var id = b.getAttribute('data-follow');
-      var on = MCU.progress.toggleWant(id);
-      b.classList.toggle('is-on', on);
-      b.textContent = on ? '已关注' : '关注';
-      V2.toast(on ? '已关注该作品' : '已取消关注');
-    });
-  })();
-
-  /* ==========================================================
-   * 模块 4：电影资料库（阶段 + 类型筛选）
-   * 指令第七节：卡片含 海报 / 名称 / MCU 阶段 / 推荐观看位置
-   * ========================================================== */
-  var LIB_CAP = 12;
-  var libState = { phase: null, type: 'movie', limit: LIB_CAP };
-
-  document.getElementById('library-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'LIBRARY',
-    title: '电影资料库',
-    sub: '按阶段浏览，点开看详情与观看关系'
-  });
-
-  function renderPhasePills() {
-    var maxPhase = 0;
-    MCU.data.all.forEach(function (m) { if (m.phase > maxPhase) maxPhase = m.phase; });
-    var html = '<button class="v2-pill' + (libState.phase === null ? ' on' : '')
-             + '" type="button" data-phase="all">全部阶段</button>';
-    for (var p = 1; p <= maxPhase; p++) {
-      html += '<button class="v2-pill' + (libState.phase === p ? ' on' : '')
-            + '" type="button" data-phase="' + p + '">Phase ' + p + '</button>';
-    }
-    document.getElementById('phase-pills').innerHTML = html;
-  }
-
-  function renderTypePills() {
-    var keys = ['movie', 'series', 'special', 'short', 'all'];
-    var label = { movie: '电影', series: '剧集', special: '特别呈现', short: '短片', all: '全部类型' };
-    document.getElementById('type-pills').innerHTML = keys.map(function (k) {
-      return '<button class="v2-pill' + (libState.type === k ? ' on' : '')
-           + '" type="button" data-type="' + k + '">' + label[k] + '</button>';
-    }).join('');
-  }
-
-  function libList() {
-    return MCU.data.all.filter(function (c) {
-      if (libState.phase !== null && c.phase !== libState.phase) return false;
-      if (libState.type !== 'all' && c.type !== libState.type) return false;
-      return true;
-    }).sort(function (a, b) { return a.ro - b.ro; });
-  }
-
-  function renderLibrary() {
-    var list = libList();
-    var slice = list.slice(0, libState.limit);
-    document.getElementById('library-grid').innerHTML = slice.length
-      ? slice.map(function (m) { return V2.movieCard(m, { sub: 'order' }); }).join('')
-      : '<div class="v2-empty">当前筛选下没有内容</div>';
-
-    var more = document.getElementById('library-more');
-    if (list.length > libState.limit) {
-      more.hidden = false;
-      more.textContent = '展开更多（还有 ' + (list.length - libState.limit) + ' 部）';
-    } else {
-      more.hidden = true;
-    }
-  }
-
-  function bindPills(id, attr, key) {
-    document.getElementById(id).addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.v2-pill') : null;
-      if (!b) return;
-      var v = b.getAttribute(attr);
-      libState[key] = (v === 'all') ? null : (key === 'phase' ? parseInt(v, 10) : v);
-      if (key === 'type' && v === 'all') libState.type = 'all';
-      libState.limit = LIB_CAP;
-      renderPhasePills();
-      renderTypePills();
-      renderLibrary();
-    });
-  }
-
-  document.getElementById('library-more').addEventListener('click', function () {
-    libState.limit += LIB_CAP;
-    renderLibrary();
-  });
-
-  renderPhasePills();
-  renderTypePills();
-  renderLibrary();
-  bindPills('phase-pills', 'data-phase', 'phase');
-  bindPills('type-pills', 'data-type', 'type');
-
-  /* ==========================================================
-   * 模块 5：我的 MCU
-   * ========================================================== */
-  document.getElementById('mine-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'MY MCU',
-    title: '我的 MCU 记录',
-    sub: '进度只存在这台设备，不上传'
-  });
-
-  function renderProgress() {
-    document.getElementById('progress-card').innerHTML = V2.progressCard();
-    var seenSlot = document.getElementById('seen-slot');
-    if (seenSlot) seenSlot.innerHTML = V2.seenList();
-    var achSlot = document.getElementById('ach-slot');
-    if (achSlot) achSlot.innerHTML = V2.achievements();
-    var btn = document.getElementById('clear-progress');
-    if (btn) btn.onclick = function () {
-      if (confirm('确定清空全部观影记录？此操作不可恢复。')) {
-        MCU.progress.clear();
-        renderProgress();
-        renderMilestone();
-        renderRoute();      /* 路线卡的已看状态同步刷新 */
-        renderLibrary();
-      }
-    };
-  }
-
-  /* 里程碑（沿用 MCU.progress.checkMilestone()，仅换 V2 皮肤） */
-  function renderMilestone() {
-    var slot = document.getElementById('milestone-slot');
-    if (!slot) return;
-    var ms = MCU.progress.checkMilestone();
-    if (!ms) { slot.innerHTML = ''; return; }
-    slot.innerHTML = '<div class="v2-milestone">'
-      + '<span class="v2-ms-badge">'
-      +   '<svg viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>'
-      +   '已看 ' + ms.n + ' 部'
-      + '</span>'
-      + '<div class="v2-ms-t">' + MCU.ui.esc(ms.title) + '</div>'
-      + '<div class="v2-ms-d">' + MCU.ui.esc(ms.desc) + '</div>'
-      + '<div class="v2-ms-actions">'
-      +   '<button class="v2-btn v2-btn-primary" style="padding:8px 16px;font-size:13px" type="button"'
-      +     ' data-mp-title="保存你的 MCU 旅程" data-mp-desc="已看、路线、收藏一起带走。">保存到小程序</button>'
-      +   '<button class="v2-btn v2-btn-ghost" style="padding:8px 16px;font-size:13px" type="button" id="dismiss-milestone">稍后再说</button>'
-      + '</div></div>';
-    var d = document.getElementById('dismiss-milestone');
-    if (d) d.onclick = function () { slot.innerHTML = ''; };
-  }
-
-  renderProgress();
-  renderMilestone();
-
-  /* ==========================================================
-   * 模块 6：社区入口（V3.0 已上线：点击进入 community.html）
-   * 设计基准：AI生成文件/设计/H5-V3.0/forum-design-spec.md 第六节（9-B）
-   * 变更范围：仅本区块；不新增导航项；不动其他模块
-   * ========================================================== */
-  document.getElementById('community-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'COMMUNITY',
-    title: '漫威讨论区',
-    sub: '来聊聊你最近看的 MCU 作品'
-  });
-  document.getElementById('community-slot').innerHTML =
-    '<div class="v3f-entry" id="v3f-entry" role="link" tabindex="0">'
-    + '<div class="v3f-entry-in">'
-    + '<span class="v3f-entry-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>'
-    + '<div class="v3f-entry-txt"><div class="v3f-entry-b">进入社区讨论</div>'
-    + '<div class="v3f-entry-d">观后感 · 阵容猜想 · 时间线考据</div></div>'
-    + '<svg class="v3f-entry-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>'
-    + '</div>'
-    + '<div class="v3f-entry-preview" id="community-preview" hidden></div>'
-    + '</div>';
-
-  (function bindCommunity() {
-    var esc = MCU.ui.esc;
-    var entry = document.getElementById('v3f-entry');
-    function go() { location.href = 'community.html'; }
-    if (entry) {
-      entry.addEventListener('click', go);
-      entry.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-      });
-    }
-    /* 最新话题预览（匿名读公开数据；空库/网络失败静默隐藏，不占位） */
-    fetch('/api/topics?sort=latest&size=2')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (!j || !j.items || !j.items.length) return;
-        var box = document.getElementById('community-preview');
-        if (!box) return;
-        var CATL = { movie: '电影', series: '剧集', char: '角色', timeline: '时间线', new: '新作', general: '闲聊' };
-        var heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-        var chat = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>';
-        box.hidden = false;
-        box.innerHTML = j.items.map(function (t) {
-          return '<div class="v3f-entry-row">'
-            + '<span class="v3f-badge v3f-badge--' + esc(t.category) + '">' + esc({ movie: '电影', series: '剧集', char: '角色', timeline: '时间线', new: '新作', general: '闲聊' }[t.category] || '闲聊') + '</span>'
-            + '<span class="t">' + esc(t.title) + '</span>'
-            + '<span class="m"><span>' + heart + esc(String(t.likeCount)) + '</span><span>' + chat + esc(String(t.replyCount)) + '</span></span>'
-            + '</div>';
-        }).join('');
-      }).catch(function () { /* 静默：预览失败不影响入口 */ });
-  })();
-
-  /* ==========================================================
-   * 模块 7：最新漫威资讯（V2.2 新增）
-   * 设计基准：news-module-design-spec.md R1（首页 Section）+ R12.9（排序）
-   * 排序：MCU.v2.sortNews（产品规范 R5.2 五步：过滤 → 置顶有效性 →
-   *       分层 → 置顶组内 → 并列打破）
-   * 条数：产品规范 R5.2 Step 5「首页取前 5–8 条」，本处取 6 条
-   *       （区间内取值，PC 两列可整除）；不足 5 条时按实际数量展示，
-   *       不为凑数纳入低质量条目。
-   * 变更范围：仅本区块 + head 引入样式 + 数据脚本；不改 NAV、不改其他模块
-   * ========================================================== */
-  var HOME_NEWS_COUNT = 6;
-  document.getElementById('news-title').innerHTML = V2.sectionTitle({
-    eyebrow: 'LATEST MCU NEWS',
-    title: '最新漫威资讯',
-    sub: '关注 MCU 最新动态，来源透明可追溯',
-    moreHref: 'news.html',
-    moreText: '查看全部'
-  });
-
-  (function renderHomeNews() {
-    var box = document.getElementById('news-list');
-    if (!box) return;
-    var sorted = V2.sortNews(window.MCU_NEWS || []);
-    if (!sorted.length) { box.innerHTML = ''; return; }
-
-    box.innerHTML = sorted.slice(0, HOME_NEWS_COUNT).map(function (it) {
-      return V2.newsCard(it, { variant: 'compact' });
-    }).join('');
-
-    /* 卡片整体可点击进入详情；卡片内的外链（来源查看等）不触发跳转 */
-    box.addEventListener('click', function (e) {
-      var t = e.target;
-      if (t && t.closest && t.closest('a')) return;
-      var card = t && t.closest ? t.closest('.v2n-news-card') : null;
-      if (!card) return;
-      location.href = 'news-detail.html?id=' + encodeURIComponent(card.getAttribute('data-id'));
-    });
-  })();
-})();
 </script>
+<script src="assets/js/footer-09r4.js"></script>
 </body>
 </html>

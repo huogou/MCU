@@ -1,0 +1,606 @@
+/* ============================================================
+ * MCU Atlas 2.0 · 09 品牌视觉增强（首页专用样式层）
+ * ------------------------------------------------------------
+ * 依据：09-品牌视觉增强设计.html / 09-组件规范.html
+ *      09-图片素材使用清单.md / 09-图片规范.md / 09-设计实现说明.md
+ * 原则：只加不改——仅新增 r9-* 类与 .p2-home-* 的局部覆盖；
+ *      不改写 08 已有规则定义，不影响其他页面（仅 index.html 引用）。
+ * 素材边界：本层只消费 A 类原创素材（assets/brand/*.webp），
+ *          不引用 assets/posters|stills|avatars|phases|entries（B 类授权待确认）。
+ * 回滚：移除 index.html 中本文件引用即回到 08 状态。
+ * ============================================================ */
+
+:root {
+  --r9-poster-r: 12px;
+  --r9-shadow-1: 0 1px 2px rgba(20, 17, 16, .06), 0 8px 24px rgba(20, 17, 16, .08);
+  --r9-shadow-2: 0 2px 6px rgba(20, 17, 16, .10), 0 18px 44px rgba(20, 17, 16, .16);
+  --r9-brand-red: #C8332C; /* 3px 品牌红条，唯一新增实色 */
+}
+
+/* ── 顶栏品牌字标 ───────────────────────────────────────── */
+.p2-home-brand.r9-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  padding-bottom: 3px;
+  text-decoration: none;
+}
+.r9-mark {
+  position: relative;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: #141110;
+  color: #F4EFE9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--p2-font-display);
+  font-size: 19px; font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+.r9-mark::after {
+  content: '';
+  position: absolute;
+  left: 9px; right: 9px; bottom: 0;
+  height: 3px;
+  background: var(--r9-brand-red);
+}
+.r9-brand-tx {
+  font-family: var(--p2-font-display);
+  font-size: 15px; font-weight: 700;
+  color: var(--p2-on-cinema);
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+/* ── Hero 品牌块 ────────────────────────────────────────── */
+.r9-brandblock {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: var(--p2-s4);
+}
+.r9-bmark {
+  position: relative;
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #241E19, #100D0B);
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 233, .12);
+  color: #F4EFE9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--p2-font-display);
+  font-size: 24px; font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+.r9-bmark::after {
+  content: '';
+  position: absolute;
+  left: 11px; right: 11px; bottom: 7px;
+  height: 3px;
+  background: var(--r9-brand-red);
+}
+.r9-btx {
+  font-family: var(--p2-font-display);
+  font-size: 17px; font-weight: 700;
+  color: #F4EFE9;
+  letter-spacing: .04em;
+}
+
+/* ── Hero 底图与三层遮罩 ───────────────────────────────── */
+.p2-home-hero.r9-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+}
+/* 图片层失败时的兜底：CSS 星云 + 星点，纯渐变不产生网络请求 */
+.r9-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 52% 44%;
+  filter: brightness(1.6);
+}
+.r9-hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+}
+.r9-hero-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(760px 460px at 76% 58%, rgba(179, 35, 31, .20), transparent 72%),
+    radial-gradient(520px 380px at 82% 34%, rgba(200, 51, 44, .14), transparent 70%),
+    radial-gradient(1px 1px at 20% 30%, rgba(244, 239, 233, .55), transparent 60%),
+    radial-gradient(1px 1px at 62% 18%, rgba(244, 239, 233, .40), transparent 60%),
+    radial-gradient(1px 1px at 88% 72%, rgba(244, 239, 233, .35), transparent 60%),
+    radial-gradient(1px 1px at 34% 82%, rgba(244, 239, 233, .30), transparent 60%),
+    linear-gradient(180deg, #0B0A09, #151210);
+}
+.r9-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 460px at 76% 58%, rgba(179, 35, 31, .20), transparent 72%),
+    linear-gradient(90deg, rgba(9, 8, 7, .90) 0%, rgba(9, 8, 7, .55) 38%, rgba(9, 8, 7, .06) 72%),
+    linear-gradient(180deg, rgba(9, 8, 7, .70) 0%, rgba(9, 8, 7, 0) 26%, #0B0A09 100%);
+}
+.p2-home-hero .p2-home-wrap { position: relative; z-index: 2; }
+
+/* ── Hero 推荐卡（两栏，无图兜底档案卡）────────────────── */
+.r9-next-in {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+.r9-nposter {
+  position: relative;
+  flex: none;
+  width: 98px; height: 147px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(120% 88% at 80% 8%, #2C221C 0%, #1B1613 46%, #100D0B 100%);
+}
+.r9-nposter img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.r9-next-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.r9-next-tx .p2-home-nextcard-t { margin-top: 0; }
+.r9-fb-year {
+  position: absolute;
+  left: 8px; bottom: 8px;
+  font-family: var(--p2-font-display);
+  font-size: 26px; font-weight: 600;
+  letter-spacing: -.03em;
+  color: #F4EFE9;
+  line-height: 1;
+}
+.r9-fb-wm {
+  position: absolute;
+  right: 6px; bottom: 30%;
+  font-family: var(--p2-font-display);
+  font-size: 56px; font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 1px rgba(244, 239, 233, .20);
+  color: rgba(244, 239, 233, .06);
+}
+.r9-fb-type {
+  position: absolute;
+  top: 8px; right: 8px;
+  min-height: 20px; padding: 0 7px;
+  display: inline-flex; align-items: center;
+  border: 1px solid rgba(244, 239, 233, .26);
+  border-radius: var(--p2-r-pill);
+  font-size: 11px; color: rgba(244, 239, 233, .86);
+}
+.r9-fb-badge {
+  position: absolute;
+  left: 8px; top: 8px;
+  min-height: 20px; padding: 0 7px;
+  display: inline-flex; align-items: center;
+  border-radius: var(--p2-r-pill);
+  background: rgba(244, 239, 233, .10);
+  color: rgba(244, 239, 233, .78);
+  font-size: 11px;
+}
+
+/* ── 作品库：档案封面双层结构 ───────────────────────────── */
+.p2-home-work .r9-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r9-poster-r);
+  overflow: hidden;
+  background: radial-gradient(120% 88% at 80% 8%, #2C221C 0%, #1B1613 46%, #100D0B 100%);
+  color: #F4EFE9;
+}
+.p2-home-work .r9-poster > img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 四类兜底纹理：电影横纹 / 剧集竖刻度 / 短片点阵 / 特别呈现斜纹 */
+.r9-poster[data-type="movie"]::before,
+.r9-poster[data-type="series"]::before,
+.r9-poster[data-type="short"]::before,
+.r9-poster[data-type="special"]::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: .5;
+}
+.r9-poster[data-type="movie"]::before { background: repeating-linear-gradient(180deg, rgba(244,239,233,.035) 0 1px, transparent 1px 4px); }
+.r9-poster[data-type="series"]::before { background: repeating-linear-gradient(90deg, transparent 0 88%, rgba(244,239,233,.05) 88% 89%, transparent 89% 92%); }
+.r9-poster[data-type="short"]::before { background-image: radial-gradient(rgba(244,239,233,.07) 1px, transparent 1px); background-size: 6px 6px; }
+.r9-poster[data-type="special"]::before { background: repeating-linear-gradient(45deg, rgba(244,239,233,.035) 0 1px, transparent 1px 6px); }
+.r9-pgrade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 5, 4, .68) 52%, rgba(6, 5, 4, .94) 100%);
+  pointer-events: none;
+}
+.r9-pno {
+  position: absolute;
+  right: 8px; bottom: 22%;
+  font-family: var(--p2-font-display);
+  font-size: 96px; font-weight: 700; line-height: 1;
+  letter-spacing: -.04em;
+  -webkit-text-stroke: 1px rgba(244, 239, 233, .20);
+  color: rgba(244, 239, 233, .06);
+  z-index: 1;
+}
+/* 左上「MCU ATLAS」微标（已看角标的位置，两者互斥） */
+.r9-pnote {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-size: 10px; letter-spacing: .16em;
+  color: rgba(244, 239, 233, .46);
+  z-index: 2;
+}
+.r9-pmeta {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.r9-pmeta b {
+  font-family: var(--p2-font-display);
+  font-size: 34px; font-weight: 600; letter-spacing: -.03em;
+  line-height: 1; color: #F4EFE9;
+}
+.r9-pmeta span {
+  font-size: 11px; color: rgba(244, 239, 233, .62);
+  text-align: right;
+}
+.r9-pbadge {
+  position: absolute;
+  top: 10px; right: 10px;
+  min-height: 22px; padding: 0 8px;
+  display: inline-flex; align-items: center;
+  border: 1px solid rgba(244, 239, 233, .26);
+  border-radius: var(--p2-r-pill);
+  font-size: 11px; color: rgba(244, 239, 233, .86);
+  z-index: 2;
+}
+.r9-seen {
+  position: absolute;
+  top: 10px; left: 10px;
+  min-height: 22px; padding: 0 8px;
+  display: inline-flex; align-items: center;
+  border-radius: var(--p2-r-pill);
+  background: rgba(61, 107, 79, .92); color: #fff;
+  font-size: 11px;
+  z-index: 2;
+}
+.r9-pnote {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-size: 10px; letter-spacing: .16em;
+  color: rgba(244, 239, 233, .46);
+  z-index: 2;
+}
+/* 底部右侧「非剧照」标识 */
+.r9-pmark {
+  position: absolute;
+  right: 10px; bottom: 9px;
+  font-size: 11px; color: rgba(244, 239, 233, .5);
+  z-index: 2;
+}
+/* 深底卡片内的进度条轨道（浅底令牌在深色上会变成白条） */
+.p2-home-route.r9-route .p2-bar { background: rgba(244, 239, 233, .14); }
+.p2-home-route.r9-route .p2-bar > i { background: var(--p2-accent); }
+
+/* ── 路线卡深色化（无剧照时用 CSS 背景）────────────────── */
+.p2-home-route.r9-route {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #171310, #0C0A09);
+  border-color: rgba(244, 239, 233, .14);
+  color: #F4EFE9;
+}
+.p2-home-route.r9-route h3 { color: #F4EFE9; }
+.p2-home-route.r9-route p { color: rgba(244, 239, 233, .72); }
+.p2-home-route.r9-route dt { color: rgba(244, 239, 233, .52); }
+.p2-home-route.r9-route dd { color: rgba(244, 239, 233, .90); }
+.p2-home-route.r9-route .p2-home-route-no { color: rgba(244, 239, 233, .46); }
+.p2-home-route.r9-route .p2-home-route-prog span { color: rgba(244, 239, 233, .60); }
+.p2-home-route.r9-route .p2-home-route-prog b { color: #F4EFE9; }
+/* 无剧照时的原创 CSS 光影（不产生网络请求） */
+.p2-home-route.r9-route::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 42%;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 78% 30%, rgba(179, 35, 31, .26), transparent 68%),
+    radial-gradient(1px 1px at 82% 22%, rgba(244, 239, 233, .40), transparent 60%),
+    radial-gradient(1px 1px at 92% 58%, rgba(244, 239, 233, .30), transparent 60%),
+    linear-gradient(90deg, transparent, rgba(11, 10, 9, .55));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+}
+.p2-home-route.r9-route::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 10, 9, .45) 0%, rgba(11, 10, 9, .05) 42%, rgba(11, 10, 9, .62) 100%);
+}
+.p2-home-route.r9-route > * { position: relative; z-index: 1; }
+
+/* ── 时间线阶段视觉带（无阶段图时的阶段色方案）────────── */
+.r9-tlcell {
+  position: relative;
+  height: 76px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background:
+    linear-gradient(180deg, rgba(11, 10, 9, .12), rgba(11, 10, 9, .62)),
+    radial-gradient(120% 140% at 18% 24%, var(--r9-phase, rgba(179, 35, 31, .55)), transparent 68%),
+    radial-gradient(90% 120% at 86% 78%, rgba(244, 239, 233, .10), transparent 70%),
+    #151210;
+}
+.r9-tlcell img { width: 100%; height: 100%; object-fit: cover; opacity: .62; display: block; }
+.r9-tlcell::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(244, 239, 233, .05) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, rgba(11, 10, 9, .12), rgba(11, 10, 9, .62));
+}
+.r9-tl-no {
+  position: absolute;
+  left: 10px; bottom: 8px;
+  font-family: var(--p2-font-display);
+  font-size: 22px; font-weight: 700;
+  color: rgba(244, 239, 233, .30);
+  letter-spacing: -.02em;
+  z-index: 2;
+}
+.r9-tl-cnt {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  font-size: 11px;
+  color: rgba(244, 239, 233, .52);
+  z-index: 2;
+}
+
+/* ── 专题原创横幅（A 类；失败回落 CSS 深色底）──────────── */
+.p2-home-topic.r9-topic {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A0F0E, #0C0A09 62%);
+}
+.r9-topic-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  opacity: .85;
+  z-index: 0;
+}
+.r9-topic-veil {
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 8, 7, .82) 0%, rgba(9, 8, 7, .62) 42%, rgba(9, 8, 7, .90) 100%);
+}
+/* 横幅与遮罩保持绝对定位，仅内容层提层 */
+.p2-home-topic.r9-topic > *:not(.r9-topic-bg):not(.r9-topic-veil) { position: relative; z-index: 2; }
+
+/* ── 英雄头像容器（无图时 monogram 兜底）──────────────── */
+.r9-ava {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #241E19, #100D0B);
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 233, .09);
+  color: #F4EFE9;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--p2-font-display);
+  font-size: 26px; font-weight: 700;
+  flex: none;
+}
+.r9-ava img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.r9-avamono { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.r9-ava-lg { width: 84px; height: 84px; border-radius: 20px; font-size: 34px; }
+/* 图片层存在时兜底层默认隐藏；图片失败时由 _imgFail 放回 */
+.r9-nofb { display: none; }
+/* 展开面板关联作品条（无图时阶段色兜底） */
+.r9-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.r9-still {
+  position: relative;
+  flex: none;
+  width: 62px; height: 93px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(120% 88% at 80% 8%, #2C221C 0%, #1B1613 46%, #100D0B 100%);
+  color: #F4EFE9;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 6px;
+  font-size: 11px;
+  text-decoration: none;
+}
+.r9-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.r9-still span { position: relative; z-index: 1; text-align: center; padding: 0 4px; }
+
+/* ── 多端入口配图（原创 CSS 图形，无外部素材）──────────── */
+.r9-qart {
+  position: relative;
+  height: 128px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(140deg, #1C1512, #0F0D0C);
+}
+.r9-qart::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 90% at 26% 30%, rgba(179, 35, 31, .30), transparent 68%),
+    radial-gradient(60% 80% at 78% 66%, rgba(244, 239, 233, .10), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(244, 239, 233, .05) 0 1px, transparent 1px 8px);
+}
+.r9-qart::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 10, 9, .10), rgba(11, 10, 9, .45) 62%, #151210);
+}
+.r9-qart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.86) sepia(.12); }
+.r9-qglyph {
+  position: absolute;
+  left: 16px; bottom: 14px;
+  z-index: 1;
+  font-family: var(--p2-font-display);
+  font-size: 30px; font-weight: 700;
+  color: rgba(244, 239, 233, .16);
+  letter-spacing: -.02em;
+}
+
+/* ── 讨论区三态样式（仅样式，不改业务判定）────────────── */
+.r9-forum-empty {
+  display: flex; flex-direction: column; gap: var(--p2-s2);
+  padding: var(--p2-s5);
+  border: 1px dashed var(--p2-border-strong);
+  border-radius: var(--p2-r-md);
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgba(179, 35, 31, .06), transparent 62%),
+    var(--p2-surface-2);
+}
+.r9-skeleton {
+  height: 52px;
+  border-radius: var(--p2-r-sm);
+  background: linear-gradient(90deg, rgba(244, 239, 233, .04), rgba(244, 239, 233, .09), rgba(244, 239, 233, .04));
+  background-size: 200% 100%;
+  animation: r9-skeleton 1.6s linear infinite;
+}
+@keyframes r9-skeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .r9-skeleton { animation: none; }
+}
+
+/* 09：英雄展开面板头部（大头像 + 文字两栏） */
+.p2-home-herodetail-h {
+  display: flex;
+  align-items: center;
+  gap: var(--p2-s4);
+  flex-wrap: wrap;
+}
+.p2-home-herodetail-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.p2-home-herodetail-tx b { font-size: var(--p2-t-h3); color: var(--p2-text); }
+.p2-home-herodetail-tx span { font-size: var(--p2-t-micro); color: var(--p2-text-2); }
+
+/* ── 响应式 ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .p2-home-hero.r9-hero { min-height: 0; }
+  .r9-hero-bg { object-position: 50% 34%; }
+  .r9-hero-veil {
+    background:
+      radial-gradient(760px 460px at 76% 58%, rgba(179, 35, 31, .20), transparent 72%),
+      linear-gradient(180deg, rgba(9, 8, 7, .86) 0%, rgba(9, 8, 7, .58) 38%, rgba(9, 8, 7, .88) 78%, #0B0A09 100%);
+  }
+  .r9-tlcell { height: 64px; }
+  .r9-ava { width: 54px; height: 54px; border-radius: 15px; font-size: 22px; }
+  .r9-ava-lg { width: 72px; height: 72px; border-radius: 18px; font-size: 30px; }
+  .r9-still { width: 56px; height: 84px; }
+  .r9-qart { height: 96px; }
+}
+@media (max-width: 720px) {
+  .r9-brand-tx { display: none; }
+  .r9-next-in { margin-top: 18px; }
+  .r9-nposter { width: 84px; height: 126px; }
+  /* 小尺寸档案卡空间有限：隐藏「档案」角标，避免与类型角标重叠 */
+  .r9-fb-badge { display: none; }
+  .p2-home-route.r9-route::before { width: 100%; height: 42%; bottom: auto; -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 400px) {
+  .r9-nposter { width: 76px; height: 114px; }
+  .r9-qart { height: 84px; }
+  .p2-home-work .r9-pno { font-size: 60px; }
+  .p2-home-work .r9-pmeta b { font-size: 22px; }
+}
+
+/* ============================================================
+ * 09R2 最终规格覆盖（写在最后，按断点逐级覆盖；不删除既有 r9-*）
+ * ============================================================ */
+
+/* Hero 底图：全视口唯一横图，对焦点 62% 50% */
+.r9-hero-bg { object-position: 62% 50%; opacity: 1; }
+
+/* 桌面遮罩（>900，09R2 §3.4 完整 CSS） */
+.p2-home-hero.r9-hero .r9-hero-veil {
+  background:
+    radial-gradient(900px 520px at 78% 46%, rgba(179,35,31,.18), transparent 70%),
+    linear-gradient(90deg, rgba(9,8,7,.88) 0%, rgba(9,8,7,.74) 34%, rgba(9,8,7,.34) 62%, rgba(9,8,7,.66) 100%),
+    linear-gradient(180deg, rgba(9,8,7,.42) 0%, transparent 30%, rgba(9,8,7,.70) 100%);
+}
+
+/* Hero 单列切点 1101px（09R2 §1） */
+@media (max-width: 1100px) {
+  .p2-home-hero-in { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 40px 0 44px; }
+  .p2-home-h1 { font-size: 40px; }
+  .r9-next-in { max-width: 560px; }
+  .p2-home-hero.r9-hero { min-height: 0; }
+}
+
+/* 顶栏单行/两行切点 901px（09R2 §2）——强制品牌主名可见 */
+@media (max-width: 900px) {
+  .r9-hero-veil {
+    background:
+      radial-gradient(520px 360px at 72% 40%, rgba(179,35,31,.22), transparent 72%),
+      linear-gradient(180deg, rgba(9,8,7,.74) 0%, rgba(9,8,7,.40) 42%, rgba(9,8,7,.82) 88%, #0B0A09 100%);
+  }
+  .r9-brand-tx { display: inline; }
+  /* 09R2：≤900 顶栏两行——品牌/工具区第一行，导航独占第二行并可横向滚动 */
+  .p2-home-subnav-in { flex-wrap: wrap; min-height: 0; padding-top: 6px; padding-bottom: 8px; row-gap: 4px; }
+  .p2-home-navlinks { flex: 0 0 100%; order: 3; overflow-x: auto; max-width: 100%; }
+  .p2-home-navtools { order: 2; margin-left: auto; }
+}
+
+/* ≤720：h1 34px、统计 3 项 */
+@media (max-width: 720px) {
+  .p2-home-h1 { font-size: 34px; }
+  .p2-home-hero-in { padding: 26px 0 32px; }
+  .p2-home-stat.r9-stat-extra { display: none; }
+  .r9-nposter { width: 84px; height: 126px; }
+  .p2-home-cta .p2-btn { min-height: 42px; }
+}
+
+/* ≤400：S 档封面 98×147 保持，按钮 40px */
+@media (max-width: 400px) {
+  .p2-home-h1 { font-size: 34px; }
+}
+
+/* ≤380：h1 30px、S- 档封面 62×93、按钮 40px pill */
+@media (max-width: 380px) {
+  .p2-home-h1 { font-size: 30px; }
+  .p2-home-hero-lead { font-size: 13.5px; -webkit-line-clamp: 2; }
+  .p2-home-hero-in { padding: 24px 0; }
+  .r9-nposter { width: 62px; height: 93px; }
+  .p2-home-cta .p2-btn { min-height: 40px; }
+  .p2-home-nextcard-acts .p2-btn { min-height: 40px; font-size: 12.5px; padding: 0 14px; }
+}
+
+/* ≤340：主次按钮上下堆叠、各占通栏 */
+@media (max-width: 340px) {
+  .p2-home-nextcard-acts { flex-direction: column; }
+  .p2-home-nextcard-acts .p2-btn { width: 100%; }
+  .p2-home-cta { flex-direction: column; }
+  .p2-home-cta .p2-btn { width: 100%; }
+}

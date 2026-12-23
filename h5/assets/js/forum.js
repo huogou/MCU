@@ -296,7 +296,7 @@
         items.forEach(function (t) { root.appendChild(card(t)); });
       }).catch(function (e) {
         state.loading = false;
-        if (state.page === 1) { root.innerHTML = ''; root.appendChild(errorState('社区加载失败', load)); }
+        if (state.page === 1) { root.innerHTML = ''; root.appendChild(errorState('内容暂时没有加载出来', load)); }
       });
     }
     function reload() { state.page = 1; state.done = false; skeleton(); load(); }

@@ -12,6 +12,7 @@
 <meta name="keywords" content="漫威观影路线,漫威电影观看顺序,MCU时间线,新手入坑,漫威电影上映顺序,MCU观影进度">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/footer-09r4.css">
 </head>
 <body>
 
@@ -220,7 +221,7 @@
     { n: tc.series,      l: '剧集' },
     { n: specialContent, l: '特别内容', cls: 'is-m' },        /* 移动端第 4 格 */
     { n: phaseList.length, l: '涉及阶段', cls: 'is-pc' },      /* PC 第 4 格 */
-    { n: coverage + '%', l: '全MCU覆盖', gold: true, cls: 'is-pc' }
+    { n: coverage + '%', l: '全 MCU 覆盖', gold: true, cls: 'is-pc' }
   ].map(function (c) {
     return '<div class="rd-ov-c' + (c.cls ? ' ' + c.cls : '') + '">'
       + '<div class="rd-ov-n' + (c.gold ? ' is-gold' : '') + '">' + c.n + '</div>'
@@ -408,5 +409,6 @@
   });
 })();
 </script>
+<script src="assets/js/footer-09r4.js"></script>
 </body>
 </html>
